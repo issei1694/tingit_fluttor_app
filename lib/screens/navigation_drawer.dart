@@ -76,6 +76,7 @@ class CustomNavigationDrawer extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 color: Colors.black,
+                fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(height: 1), // Reduced space
@@ -84,6 +85,7 @@ class CustomNavigationDrawer extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14,
                 color: Colors.black,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ],

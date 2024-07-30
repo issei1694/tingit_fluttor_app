@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:tinggit/screens/root_page.dart';
+import 'package:tinggit/screens/service_api_call.dart';
 import 'package:tinggit/screens/signup.dart';
 import 'package:tinggit/screens/text_field.dart';
-import 'package:tinggit/screens/button.dart';// Import your button here
+import 'package:tinggit/screens/button.dart';
+
+import 'api.dart';
+import 'new.dart';// Import your button here
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -12,8 +16,24 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final ApiService _apiService = ApiService();
   final emailTextController = TextEditingController();
   final passwordTextController = TextEditingController();
+
+  Future<void> _login() async {
+    try {
+      String? token = await _apiService.login(
+        emailTextController.text,
+        passwordTextController.text,
+      );
+      if (token != null) {
+        // Navigate to another page or show success message
+        print('Login successful, token: $token');
+      }
+    } catch (e) {
+      print('Login failed: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(height: 10),
                 Center(
                   child: Padding(
-                    padding: EdgeInsets.all(3),
+                    padding: EdgeInsets.all(2),
                     child: Image.asset(
                       "assets/images/logo.png",
                       width: 300, // Adjust the width to a reasonable size
@@ -44,6 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
+                      SizedBox(width: 0),
                       Text(
                         "Don't have an account?",
                         style: TextStyle(
@@ -51,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           color: Colors.grey[700],
                         ),
                       ),
-                      SizedBox(width: 5),
+                      SizedBox(width: 0),
                       TextButton(
                         onPressed: () {
                           Navigator.push(
@@ -106,22 +127,22 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ],
                 ),
-                SizedBox(height: 60),
+                SizedBox(height: 50),
                 InkWell(
                   onTap: () {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        // Assuming homescreen is imported
-                        // builder: (context) => homescreen(),
-                        builder: (context) => HomePage(), // Placeholder for homescreen
+                        builder: (context) => ApiCalling(), // Placeholder for homescreen
                       ),
                     );
                   },
                   child: Column(
                     children: [
                       MyButton(
-                        onTap: () {},
+                        onTap: () {
+                          // _logger.info('Login button pressed');
+                        },
                         text: 'Log In',
                       ),
                       const SizedBox(height: 10),

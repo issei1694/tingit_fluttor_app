@@ -3,8 +3,6 @@ import 'package:tinggit/screens/text_field.dart';
 
 import 'button.dart';
 import 'loginscreen.dart';
-// Assuming you have a login page, import it here.
-// import 'package:tinggit/screens/login_page.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -22,7 +20,6 @@ class _SignupPageState extends State<SignupPage> {
   @override
   void initState() {
     super.initState();
-    // Initialize WebView related setup if needed
   }
 
   @override
@@ -35,14 +32,12 @@ class _SignupPageState extends State<SignupPage> {
   }
 
   void _signup() {
-    // Implement signup logic here
     final name = nameTextController.text;
     final email = emailTextController.text;
     final password = passwordTextController.text;
     final confirmPassword = confirmPasswordTextController.text;
 
     if (name.isEmpty || email.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
-      // Show error message
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Please fill out all fields')),
       );
@@ -50,14 +45,11 @@ class _SignupPageState extends State<SignupPage> {
     }
 
     if (password != confirmPassword) {
-      // Show error message
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Passwords do not match')),
       );
       return;
     }
-
-    // Proceed with signup
   }
 
   @override
@@ -68,14 +60,14 @@ class _SignupPageState extends State<SignupPage> {
         backgroundColor: Colors.white,
         body: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.all(25.0),
+            padding: const EdgeInsets.all(22.0), // Padding for the entire page
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(height: 1),
+                SizedBox(height: 0),
                 Center(
                   child: Padding(
-                    padding: EdgeInsets.all(3),
+                    padding: EdgeInsets.all(0),
                     child: Image.asset(
                       "assets/images/logo.png",
                       width: 300, // Adjust the width to a reasonable size
@@ -83,7 +75,7 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ),
                 ),
-                SizedBox(height: 1),
+                SizedBox(height: 0),
                 RichText(
                   textAlign: TextAlign.center,
                   text: TextSpan(
@@ -91,7 +83,7 @@ class _SignupPageState extends State<SignupPage> {
                       TextSpan(
                         text: "Every interaction is an opportunity to create ",
                         style: TextStyle(
-                          fontSize: 22,
+                          fontSize: 21,
                           color: Colors.black, // Ensure the text color is set
                         ),
                       ),
@@ -107,7 +99,6 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                 ),
                 SizedBox(height: 10),
-                // Adding a row with an icon and a line
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -120,38 +111,39 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ],
                 ),
-                SizedBox(height: 10),
+                SizedBox(height: 0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     Text(
                       "Got an account?",
                       style: TextStyle(
-                        fontSize: 20,
+                        fontSize: 18,
                         color: Colors.grey[700],
                       ),
                     ),
-                    SizedBox(width: 2), // Adjust the spacing as needed
+                    SizedBox(width: 5),
                     TextButton(
                       onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => LoginScreen(), // Assuming you have a LoginPage
+                            builder: (context) => LoginScreen(),
                           ),
                         );
                       },
                       child: Text(
-                        "Sign In",
+                        "Log In",
                         style: TextStyle(
                           color: Colors.blue,
-                          fontSize: 20,
+                          fontSize: 18,
                         ),
                       ),
                     ),
                   ],
                 ),
                 SizedBox(
+                  height:80,
                   child: Center(
                     child: Text(
                       "Create an account",
@@ -186,73 +178,82 @@ class _SignupPageState extends State<SignupPage> {
                   hintText: 'Confirm Password',
                   obscureText: true,
                 ),
-                const SizedBox(height: 20),
-                // SSO Login button
-                MyButton(
-                  onTap: () {},
-                  text: 'Submit',
-                ),
-                SizedBox(height: 15),
+                
+                SizedBox(height: 25),
                 Column(
                   children: [
                     Row(
                       children: [
                         Icon(Icons.circle, size: 12, color: Colors.blue),
                         SizedBox(width: 10),
-                        Text('Password length matters, atleast 8 characters', style: TextStyle(fontSize: 18)),
+                        Expanded(
+                          child: Text(
+                            'Password length matters, at least 8 characters',
+                            style: TextStyle(fontSize: 18),
+                            softWrap: true,
+                          ),
+                        ),
                       ],
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 1),
                     Row(
                       children: [
                         Icon(Icons.circle, size: 12, color: Colors.blue),
                         SizedBox(width: 10),
-                        Text('Add some confusion, include special characters and/or numbers', style: TextStyle(fontSize: 18)),
+                        Expanded(
+                          child: Text(
+                            'Add some confusion, include special characters and/or numbers',
+                            style: TextStyle(fontSize: 18),
+                            softWrap: true,
+                          ),
+                        ),
                       ],
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 1),
                     Row(
                       children: [
                         Icon(Icons.circle, size: 12, color: Colors.blue),
                         SizedBox(width: 10),
-                        Text('Dont only play small ball, atleast one uppercase characters', style: TextStyle(fontSize: 18)),
+                        Expanded(
+                          child: Text(
+                            'Don\'t only play small ball, at least one uppercase character',
+                            style: TextStyle(fontSize: 18),
+                            softWrap: true,
+                          ),
+                        ),
                       ],
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 1),
                     Row(
                       children: [
                         Icon(Icons.circle, size: 12, color: Colors.blue),
                         SizedBox(width: 10),
-                        Text('Dont go all big either, atleast one lowercase character', style: TextStyle(fontSize: 18)),
+                        Expanded(
+                          child: Text(
+                            'Don\'t go all big either, at least one lowercase character',
+                            style: TextStyle(fontSize: 18),
+                            softWrap: true,
+                          ),
+                        ),
                       ],
                     ),
                   ],
                 ),
-                SizedBox(height: 20),
-                SizedBox(
-                  child: Center(
 
-                    child: Text(
-                      "By creating an account, I accept Tingg's",
-                      style: TextStyle(
-                        fontSize: 17,
-                        color: Colors.black,
-                        fontWeight: FontWeight.w400,
-                      ),
+                SizedBox(height: 20),
+                Center(
+                  child: Text(
+                    "By creating an account, I accept Tingg's",
+                    style: TextStyle(
+                      fontSize: 17,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
-                ),
+                ),// Adjust the height here to reduce the space
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      "Don't have an account?",
-                      style: TextStyle(
-                        fontSize: 17,
-                        color: Colors.grey[700],
-                      ),
-                    ),
-                    SizedBox(width: 0),
                     TextButton(
                       onPressed: () {
                         Navigator.push(
@@ -262,7 +263,30 @@ class _SignupPageState extends State<SignupPage> {
                             ));
                       },
                       child: Text(
-                        "Sign Up",
+                        "Terms of Service",
+                        style: TextStyle(
+                          color: Colors.blue,
+                          fontSize: 17,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      "and",
+                      style: TextStyle(
+                        fontSize: 17,
+                        color: Colors.grey[700],
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => SignupPage(),
+                            ));
+                      },
+                      child: Text(
+                        "Privacy Policy",
                         style: TextStyle(
                           color: Colors.blue,
                           fontSize: 17,

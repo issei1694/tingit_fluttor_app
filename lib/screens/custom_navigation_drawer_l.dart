@@ -14,7 +14,7 @@ class CustomNavigationDrawerl extends StatelessWidget {
           child: Column(
             children: [
               headerWidget(),
-              const SizedBox(height: 10), // Reduced space
+              const SizedBox(height: 4), // Reduced space
               DrawerItem(
                 name: 'Feeds',
                 icon: Icons.edit_document,
@@ -37,7 +37,7 @@ class CustomNavigationDrawerl extends StatelessWidget {
                 icon: Icons.calendar_month,
                 onPressed: () => onItemPressed(context, index: 4),
               ),
-              const SizedBox(height: 360),
+              const SizedBox(height: 440),
               DrawerItem(
                 name: 'More',
                 icon: Icons.more,
@@ -68,7 +68,7 @@ class CustomNavigationDrawerl extends StatelessWidget {
     const url = 'https://www.istockphoto.com/vector/grand-canyon-national-park-poster-with-canyon-walls-and-colorado-river-vector-gm1857065894-552298436';
     return Row(
       children: [
-        Image.asset("assets/images/logo.png"),
+        // Image.asset("assets/images/logo.png"),
         // const CircleAvatar(
         //   radius: 40,
         //   backgroundImage: AssetImage("assets/images/logo.png"),
@@ -118,7 +118,7 @@ class DrawerItem extends StatelessWidget {
       title: Text(
         name,
         style: const TextStyle(
-          fontSize: 16,
+          fontSize: 17,
           color: Colors.black,
         ),
       ),

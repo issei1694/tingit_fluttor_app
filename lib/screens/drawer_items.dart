@@ -17,7 +17,8 @@ class DrawerItem extends StatelessWidget {
           children: [
             Icon(icon, size: 20, color: Colors.black,),
             const SizedBox(width: 30,),
-            Text(name, style: const TextStyle(fontSize: 20, color: Colors.black,),),
+            Text(name, style: const TextStyle(fontSize: 16, color: Colors.black,
+            fontWeight: FontWeight.bold),),
           ],
         ),
       ),
