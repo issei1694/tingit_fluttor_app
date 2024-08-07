@@ -139,6 +139,13 @@ class _HomePageState extends State<HomePage> {
       'postImage': 'assets/images/post2.webp',
       'caption': 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat ',
     },
+    {
+      'profileImage': 'assets/images/avatar1.png',
+      'username': 'Himanshu Sharma',
+      'postImage': 'assets/images/post1.webp',
+      'caption': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'heading': 'Heading 3',
+    },
     // Add more post data here
   ];
 

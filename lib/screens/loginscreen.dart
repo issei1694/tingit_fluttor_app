@@ -5,7 +5,8 @@ import 'package:tinggit/screens/signup.dart';
 import 'package:tinggit/screens/text_field.dart';
 import 'package:tinggit/screens/button.dart';
 
-import 'api.dart';
+import '1.dart';
+import 'morepage.dart';
 import 'new.dart';// Import your button here
 
 class LoginScreen extends StatefulWidget {
@@ -133,7 +134,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => ApiCalling(), // Placeholder for homescreen
+                        builder: (context) => HomePage(), // Placeholder for homescreen
+                        // builder: (context) => ApiCalling(), // Placeholder for homescreen
                       ),
                     );
                   },
