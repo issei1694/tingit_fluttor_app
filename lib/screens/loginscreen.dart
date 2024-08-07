@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:tinggit/screens/root_page.dart';
-import 'package:tinggit/screens/service_api_call.dart';
+import 'package:tinggit/services/service_api_call.dart';
 import 'package:tinggit/screens/signup.dart';
-import 'package:tinggit/screens/text_field.dart';
-import 'package:tinggit/screens/button.dart';
-
-import '1.dart';
-import 'morepage.dart';
-import 'new.dart';// Import your button here
+import 'package:tinggit/components/uicomponents/text_field.dart';
+import 'package:tinggit/components/uicomponents/button.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

@@ -5,8 +5,8 @@ import 'package:tinggit/screens/Chat_Screen.dart';
 import 'package:tinggit/screens/savedjobs.dart';
 import 'custom_navigation_drawer_l.dart';
 import 'jobreffrals.dart';
-import 'model.dart' as custom_model;
-import 'model.dart';
+import '../models/model.dart' as custom_model;
+import '../models/model.dart';
 import 'navigation_drawer.dart';
 import 'package:http/http.dart' as http;
 
@@ -38,11 +38,13 @@ class SamplePost extends StatelessWidget {
                 ListTile(
                   title: Row(
                     children: [
-                      Text(username),
-                      SizedBox(width: 80), // Adds some space between the text and the button
                       SizedBox(
-                        height: 20,
-                        width: 75,
+                          width: 180,
+                      child: Text(username)),
+                      SizedBox(width: 10), // Adds some space between the text and the button
+                      SizedBox(
+                        height: 30,
+                        width: 85,
                         child: ElevatedButton(
                           onPressed: () {},
                           style: ElevatedButton.styleFrom(
@@ -233,7 +235,7 @@ class _JobReferral2State extends State<JobReferral2> {
     },
     {
       'profileImage': 'assets/images/avatar1.png',
-      'username': 'Himanshu Sharma',
+      'username': 'Himanshu Mishra',
       'postImage': 'assets/images/post1.webp',
       'caption': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       'heading': 'Heading 3',
@@ -340,71 +342,59 @@ class _JobReferral2State extends State<JobReferral2> {
                 ),
               ),
             ),
-            SizedBox(height: 16), // // from list // Optional: Adjust the height as needed
-            Center(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SizedBox(width: 25),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => JobReferral(),
-                        ),
-                      );
-                    },
-                    child: Text(
-                      "Jobs",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.grey,
+            SizedBox(height: 16,),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(width: 25),
+                TextButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => JobReferral(),
                       ),
+                    );
+                  },
+                  child: Text(
+                    "Jobs",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.grey,
                     ),
                   ),
-                  const SizedBox(width: 25),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => JobReferral2(),
-                        ),
-                      );
-                    },
-                    child: Text(
-                      "My Referrals",
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.blue,
-                        fontWeight: FontWeight.bold,
+                ),
+                const SizedBox(width: 25),
+                Text(
+                  "My Refferals",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.blue,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(width: 25),
+                TextButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Savedjobs(),
                       ),
+                    );
+                  },
+                  child: Text(
+                    "Saved Jobs",
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.grey,
                     ),
                   ),
-                  const SizedBox(width: 25),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => Savedjobs(),
-                        ),
-                      );
-                    },
-                    child: Text(
-                      "Saved Jobs",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.grey,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                ],
-              ),
+                ),
+                const SizedBox(width: 10),
+              ],
             ),
 
             SizedBox(height: 1),

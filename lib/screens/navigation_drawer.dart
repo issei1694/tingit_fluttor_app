@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tinggit/screens/people.dart';
-import '../screens/drawers/drawer_items.dart';
+import 'package:tinggit/screens/root_page.dart';
+import 'custom_navigation_drawer_l.dart';
 
 class CustomNavigationDrawer extends StatelessWidget {
   const CustomNavigationDrawer({super.key});
@@ -51,7 +52,7 @@ class CustomNavigationDrawer extends StatelessWidget {
     switch (index) {
       case 0:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => People()));
+            context, MaterialPageRoute(builder: (context) => HomePage()));
         break;
       default:
         Navigator.pop(context);

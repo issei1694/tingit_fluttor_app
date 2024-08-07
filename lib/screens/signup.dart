@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:tinggit/screens/text_field.dart';
+import 'package:tinggit/components/uicomponents/text_field.dart';
 
-import 'button.dart';
+import '../components/uicomponents/button.dart';
 import 'loginscreen.dart';
 
 class SignupPage extends StatefulWidget {

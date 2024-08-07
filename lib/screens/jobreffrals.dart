@@ -5,8 +5,8 @@ import 'package:tinggit/screens/referpage.dart';
 import 'package:tinggit/screens/savedjobs.dart';
 import 'custom_navigation_drawer_l.dart';
 import 'jobRefrral2.dart';
-import 'model.dart' as custom_model;
-import 'model.dart';
+import '../models/model.dart' as custom_model;
+import '../models/model.dart';
 import 'navigation_drawer.dart';
 import 'package:http/http.dart' as http;// Import the NavigationDrawer
 
