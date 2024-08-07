@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tinggit/screens/people.dart';
-import 'drawer_items.dart';
+import '../screens/drawers/drawer_items.dart';
 
 class CustomNavigationDrawer extends StatelessWidget {
   const CustomNavigationDrawer({super.key});
