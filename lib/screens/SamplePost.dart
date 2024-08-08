@@ -81,8 +81,8 @@ class _SamplePostState extends State<SamplePost> {
               children: [
                 IconButton(
                   icon: Icon(
-                    _isLiked ? Icons.thumb_up : Icons.thumb_up_off_alt,
-                    color: _isLiked ? Colors.blue : Colors.black,
+                    _isLiked ? Icons.favorite : Icons.favorite_outline,
+                    color: _isLiked ? Colors.red : Colors.grey[800],
                   ),
                   onPressed: _toggleLike,
                 ),

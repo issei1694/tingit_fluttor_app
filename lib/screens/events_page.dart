@@ -26,7 +26,11 @@ class SamplePost extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ListTile(
-            title: Text(username),
+            title: Text(username,
+            style: TextStyle(
+              fontWeight: FontWeight.w400,
+            ),
+            ),
             trailing: Icon(Icons.more_horiz),
           ),
           Padding(
@@ -62,7 +66,6 @@ class SamplePost extends StatelessWidget {
                 IconButton(
                   icon: const Icon(Icons.thumb_up),
                   onPressed: () {
-                    // Handle like action
                   },
                 ),
                 Text("Like"),
@@ -176,63 +179,6 @@ class _EventsPageState extends State<EventsPage> {
                 ),
               ),
             ),
-            // SizedBox(
-            //   width: screenWidth * 0.9, // Set the desired width
-            //   height: 50,
-            //   child: ElevatedButton(
-            //     style: ElevatedButton.styleFrom(
-            //       backgroundColor: Colors.white,
-            //       foregroundColor: Colors.black45,
-            //       shape: RoundedRectangleBorder(
-            //         borderRadius: BorderRadius.circular(15.0), // Corner radius
-            //       ),
-            //       elevation: 4, // Shadow
-            //     ).copyWith(
-            //       textStyle: MaterialStateProperty.all(
-            //         TextStyle(
-            //           fontSize: 17, // Text size
-            //           fontWeight: FontWeight.w500,
-            //         ),
-            //       ),
-            //     ),
-            //     child: const Text("Events Page"),
-            //     onPressed: () {
-            //       showDialog(
-            //         context: context,
-            //         builder: (context) {
-            //           return AlertDialog(
-            //             title: const Text("Create Post"),
-            //             content: Column(
-            //               mainAxisSize: MainAxisSize.min,
-            //               children: [
-            //                 TextField(
-            //                   decoration: InputDecoration(
-            //                     hintText: 'Write something...',
-            //                   ),
-            //                 ),
-            //               ],
-            //             ),
-            //             actions: [
-            //               TextButton(
-            //                 onPressed: () {
-            //                   Navigator.pop(context);
-            //                 },
-            //                 child: const Text("Cancel"),
-            //               ),
-            //               TextButton(
-            //                 onPressed: () {
-            //                   // Handle the post action here
-            //                   Navigator.pop(context);
-            //                 },
-            //                 child: const Text("Post"),
-            //               ),
-            //             ],
-            //           );
-            //         },
-            //       );
-            //     },
-            //   ),
-            // ),
             const SizedBox(height: 16),
             Expanded(
               child: ListView.builder(

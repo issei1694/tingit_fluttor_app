@@ -130,67 +130,6 @@ class SamplePost extends StatelessWidget {
         }
     );
   }
-// return Card(
-//   margin: const EdgeInsets.symmetric(vertical: 8.0),
-//   elevation: 5,
-//   child: Column(
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: [
-//       ListTile(
-//         leading: CircleAvatar(
-//           backgroundImage: profileImage,
-//         ),
-//         title: Text(username),
-//         trailing: Icon(Icons.more_horiz),
-//       ),
-//       SizedBox(height: 10,),
-//       Padding(
-//         padding: const EdgeInsets.symmetric(horizontal: 14.0),
-//         child: Text(
-//           "Some Heading...",
-//           style: TextStyle(
-//             fontSize: 16,
-//             fontWeight: FontWeight.w400,
-//           ),
-//         ),
-//       ),
-//       SizedBox(height: 5,),
-//       Padding(
-//         padding: const EdgeInsets.symmetric(horizontal: 14.0),
-//         child: Text(
-//           caption,
-//           style: TextStyle(
-//             fontSize: 14,
-//             height: 1.1,
-//           ),
-//         ),
-//       ),
-//       SizedBox(height: 20,),
-//       Padding(
-//         padding: const EdgeInsets.symmetric(horizontal: 8.0),
-//         child: Row(
-//           children: [
-//             SizedBox(height: 40,),
-//             IconButton(
-//               icon: const Icon(Icons.thumb_up),
-//               onPressed: () {
-//                 // Handle like action
-//               },
-//             ),
-//             Text("Like"),
-//             IconButton(
-//               icon: const Icon(Icons.comment),
-//               onPressed: () {
-//                 // Handle comment action
-//               },
-//             ),
-//             Text("Comment"),
-//           ],
-//         ),
-//       ),
-//     ],
-//   ),
-// );
 }
 
 class JobReferral2 extends StatefulWidget {

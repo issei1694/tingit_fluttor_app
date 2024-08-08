@@ -214,42 +214,8 @@ class _MorepageState extends State<Morepage> {
       'caption': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
       'heading': 'Heading 1',
     },
-    {
-      'profileImage': 'assets/images/avatar2.png',
-      'username': 'Satyam Sahu',
-      'postImage': 'assets/images/post2.webp',
-      'caption': 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat ',
-      'heading': 'Heading 2',
-    },
-    {
-      'profileImage': 'assets/images/avatar1.png',
-      'username': 'Himanshu Sharma',
-      'postImage': 'assets/images/post1.webp',
-      'caption': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'heading': 'Heading 3',
-    },
-    // Add more post data here
   ];
 
-
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-  //       statusBarColor: Colors.white,
-  //       statusBarIconBrightness: Brightness.light,
-  //     ));
-  //   });
-  // }
-
-  // @override
-  // void dispose() {
-  //   _searchController.dispose();
-  //   super.dispose();
-  // }
-//
   @override
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(

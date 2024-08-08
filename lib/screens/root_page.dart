@@ -104,9 +104,13 @@ class _HomePageState extends State<HomePage> {
           children: [
             Row(
               children: [
-
+                SizedBox(width: 10,),
+                CircleAvatar(
+                    backgroundImage: AssetImage('assets/images/avatar1.png'),
+                  ),
+                SizedBox(width: 17,),
                 SizedBox(
-                  width: screenWidth * 0.9, // Set the desired width
+                  width: screenWidth * 0.7, // Set the desired width
                   height: 50,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
