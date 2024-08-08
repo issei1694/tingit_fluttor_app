@@ -62,7 +62,14 @@ class _HomePageState extends State<HomePage> {
                 height: 200, // Adjust the height to a reasonable size
               ),
             ),
-            SizedBox(height: 40,)
+
+            SizedBox(
+              width: 20,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 9.0), // Adjust the padding as needed
+                child: Icon(Icons.notifications),
+              ),
+            ),
           ],
         ),
         leading: Builder(
@@ -95,63 +102,68 @@ class _HomePageState extends State<HomePage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            SizedBox(
-              width: screenWidth * 0.9, // Set the desired width
-              height: 50,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.white,
-                  foregroundColor: Colors.black45,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15.0), // Corner radius
-                  ),
-                  elevation: 4, // Shadow
-                ).copyWith(
-                  textStyle: MaterialStateProperty.all(
-                    TextStyle(
-                      fontSize: 17, // Text size
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                child: const Text("What's on your mind?"),
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) {
-                      return AlertDialog(
-                        title: const Text("Create Post"),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            TextField(
-                              decoration: InputDecoration(
-                                hintText: 'Write something...',
-                              ),
-                            ),
-                          ],
+            Row(
+              children: [
+
+                SizedBox(
+                  width: screenWidth * 0.9, // Set the desired width
+                  height: 50,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: Colors.black45,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(15.0), // Corner radius
+                      ),
+                      elevation: 4, // Shadow
+                    ).copyWith(
+                      textStyle: MaterialStateProperty.all(
+                        TextStyle(
+                          fontSize: 17, // Text size
+                          fontWeight: FontWeight.w500,
                         ),
-                        actions: [
-                          TextButton(
-                            onPressed: () {
-                              Navigator.pop(context);
-                            },
-                            child: const Text("Cancel"),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              // Handle the post action here
-                              Navigator.pop(context);
-                            },
-                            child: const Text("Post"),
-                          ),
-                        ],
+                      ),
+                    ),
+                    child: const Text("What's on your mind?"),
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          return AlertDialog(
+                            title: const Text("Create Post"),
+                            content: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                TextField(
+                                  decoration: InputDecoration(
+                                    hintText: "Write something...",
+                                  ),
+                                ),
+                              ],
+                            ),
+                            actions: [
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: const Text("Cancel"),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.pop(context);
+                                },
+                                child: const Text("Post"),
+                              ),
+                            ],
+                          );
+                        },
                       );
                     },
-                  );
-                },
-              ),
+                  ),
+                ),
+              ]
             ),
+
             const SizedBox(height: 16),
             Expanded(
               child: ListView.builder(

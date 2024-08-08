@@ -24,7 +24,7 @@ class CustomNavigationDrawer extends StatelessWidget {
               ),
               DrawerItem(
                 name: 'My Favourites',
-                icon: Icons.favorite_outline,
+                icon: Icons.favorite,
                 onPressed: () => onItemPressed(context, index: 3),
               ),
               const SizedBox(height: 10), // Adjusted space

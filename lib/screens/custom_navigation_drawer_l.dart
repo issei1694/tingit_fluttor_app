@@ -65,6 +65,10 @@ class CustomNavigationDrawerl extends StatelessWidget {
         Navigator.push(
             context, MaterialPageRoute(builder: (context) => LeaderSpeak()));
         break;
+      case 2:
+        Navigator.push(
+            context, MaterialPageRoute(builder: (context) => HomePage()));
+        break;
       case 4:
         Navigator.push(
             context, MaterialPageRoute(builder: (context) => EventsPage()));

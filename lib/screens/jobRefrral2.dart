@@ -102,13 +102,6 @@ class SamplePost extends StatelessWidget {
                   subtitle: Row(
                     mainAxisAlignment: MainAxisAlignment.start, // Aligns the icons and texts to the start
                     children: [
-                      // Icon(Icons.access_time, size: 16),
-                      // SizedBox(width: 4),
-                      // Text('Full Time', style: TextStyle(fontSize: 14)),
-                      // SizedBox(width: 15),
-                      // Icon(Icons.location_on, size: 16),
-                      // SizedBox(width: 4),
-                      // Text('Noida', style: TextStyle(fontSize: 14)),
                       SizedBox(width: 233),
                       Icon(Icons.chat, size: 16, color: Colors.blue),
                       TextButton(
