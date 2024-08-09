@@ -12,6 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
   logging: ^1.0.2 # Ensure this version matches the latest version compatible with your project
+  flutter_svg: ^2.0.7
 
   http: ^1.2.2
   shared_preferences: ^2.0.15
@@ -53,3 +54,6 @@ flutter:
     - assets/images/baby.webp
     - assets/images/baby2.webp
     - assets/images/post3.webp
+    - assets/images/play-button-arrowhead.svg
+    - assets/images/play-button-arrowhead.png
+    - assets/images/play-button.png

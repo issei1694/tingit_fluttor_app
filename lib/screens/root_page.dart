@@ -4,6 +4,8 @@ import 'SamplePost.dart';
 import 'custom_navigation_drawer_l.dart';
 import '../models/model.dart' as custom_model;
 import 'navigation_drawer.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
 import 'SamplePost.dart'; // Make sure to import the updated SamplePost widget
 
 class HomePage extends StatefulWidget {
@@ -89,7 +91,7 @@ class _HomePageState extends State<HomePage> {
               child: Padding(
                 padding: const EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
-                  backgroundImage: AssetImage("assets/images/avatar1.png"),
+                  backgroundImage: AssetImage("assets/images/play-button"),
                 ),
               ),
             ),

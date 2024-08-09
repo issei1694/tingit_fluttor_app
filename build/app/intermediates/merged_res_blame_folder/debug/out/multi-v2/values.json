@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.tinggit.app-mergeDebugResources-9:/values/values.xml",
+            "outputFile": "com.example.tinggit.app-mergeDebugResources-11:/values/values.xml",
             "map": [
                 {
                     "source": "C:\\Users\\HP\\Desktop\\Flutter Projects\\tinggit\\android\\app\\src\\main\\res\\values\\styles.xml",
