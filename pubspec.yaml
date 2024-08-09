@@ -13,7 +13,7 @@ dependencies:
     sdk: flutter
   logging: ^1.0.2 # Ensure this version matches the latest version compatible with your project
 
-  http: ^0.13.3
+  http: ^1.2.2
   shared_preferences: ^2.0.15
   collection: ^1.18.0
   http_parser: ^4.0.2  # Downgrade to a compatible version
@@ -32,6 +32,12 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+  flutter_launcher_icons: "^0.13.1"
+
+flutter_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/logo.png"
 
 flutter:
   uses-material-design: true

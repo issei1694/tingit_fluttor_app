@@ -143,11 +143,6 @@ class _JobReferral2State extends State<JobReferral2> {
   List<custom_model.SamplePosts> samplePosts = [];
   bool isLoading = true;
 
-  @override
-  void initState(){
-    super.initState();
-    fetchData();
-  }
   // final TextEditingController _searchController = TextEditingController();
 
   final List<Map<String, String>> _posts = [
@@ -173,23 +168,6 @@ class _JobReferral2State extends State<JobReferral2> {
       'heading': 'Heading 3',
     },
   ];
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-  //       statusBarColor: Colors.white,
-  //       statusBarIconBrightness: Brightness.light,
-  //     ));
-  //   });
-  // }
-
-  // @override
-  // void dispose() {
-  //   _searchController.dispose();
-  //   super.dispose();
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -380,38 +358,5 @@ class _JobReferral2State extends State<JobReferral2> {
         ),
       ),
     );
-  }
-  Future<void> fetchData() async {
-    final url = Uri.parse('https://gatewayapi.eela.tech/api/v1/posts?userId=43&app=1234560'); // Replace with your API URL
-
-    // Set up the headers including the Bearer token
-    final headers = {
-      'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzIiwianRpIjoiNDlhY2ZmMmE2YmVmOWVlZTIwMjQ0NDdjMTg5ZWE0N2U3ZGU5YmYwODhlZGFkNDg0MTZjMGNjMTQzNzlhYzAxYzIzZDUzNzJhYWZkY2ZiZTEiLCJpYXQiOjE3MjIyMzA2OTAuOTkxMTcxLCJuYmYiOjE3MjIyMzA2OTAuOTkxMTc0LCJleHAiOjE3NTM3NjY2OTAuOTg3MzI5LCJzdWIiOiI0MyIsInNjb3BlcyI6W119.V3M0g8BFiXLK1sOlzZU8Nw0UNkPfL8qa1SIyNbYZ41oW_0L1TArElX6d1ho4LO_rX7V_SXyxFu4MK5fbIfFwI3lBZOltLvizz-8Y_5l8cNbxYLZdAVn0N6uWnVI9Z4lDJnTCfTDrKqbUStRCNAuxR14h5ggqGPWTVlUo0mrvnA8XzwyMmmHrE9DQmxEBgBbjgh55YpOstINGMk9AbYUSXZ-sqvHwqpQQaLLbzJLoAvuUp9sSKZXUa2Xzru3GlDVYAUOS4GvRg46ED36ZC1ZYmCrb3T58WqWIC3VMpnXbj6eWSDD3ksIh2ouu7eO_KuAcUWoynKwD0pNpxN4eTwSCGDn3H8O0KA8Zs_JReuQiTy2sAqanVsSeB9q5gVqGIBvq14-RN3zSWpxo13CGxx2D0TB980l75FOJuDMvNhwj12ljTGgCMlinzbaMoC_YPBfO1bEe0WUWZwYE7L_n0sxjYYjlKM3bXjaUD-EciUxiO7AnCIJaQLSm1xQ93KYBC0Fo_I60cWaxQ4VkXrydndrffjK36k6u4HVBslBH7rHFiu5c6k4ISOHjM7jX0N7StiYqZTrMBgip9tWQVpVx0UdBmttf3i5kXtPr2DtM-0BTt_nqapRMYKgeD8Q-ls8JgZTLzbB74d-lWiWX3fASZ78uAFa_cwF8WXjOF5nbktF0R_c',  // Replace with your Bearer token
-      'Content-Type': 'application/json',           // Adjust the Content-Type if necessary
-    };
-
-    // Set up query parameters if needed
-    final params = {
-      'app': '1234560',  // Replace with your query parameters
-    };
-
-    // Make the GET request
-    final response = await http.get(url.replace(queryParameters: params), headers: headers);
-
-    // Check for a successful response
-    if (response.statusCode == 200) {
-      // Parse the response body
-      final List<dynamic> data = jsonDecode(response.body);
-      setState(() {
-        samplePosts = data.map((json) => custom_model.SamplePosts.fromJson(json)).toList();
-        isLoading = false;
-      });
-    } else {
-      // Handle error
-      setState(() {
-        isLoading = false;
-      });
-      print('Failed to load data: ${response.statusCode}');
-    }
   }
 }

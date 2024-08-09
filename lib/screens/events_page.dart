@@ -164,7 +164,7 @@ class _EventsPageState extends State<EventsPage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            SizedBox(height: 20,),
+            SizedBox(height: 12,),
             Align(
               alignment: Alignment.centerLeft,
               child: Padding(
@@ -172,14 +172,14 @@ class _EventsPageState extends State<EventsPage> {
                 child: Text(
                   "Events",
                   style: TextStyle(
-                    fontSize: 24,
+                    fontSize: 22,
                     fontWeight: FontWeight.w400,
                     color: Colors.black,
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 6),
             Expanded(
               child: ListView.builder(
                 itemCount: _posts.length,

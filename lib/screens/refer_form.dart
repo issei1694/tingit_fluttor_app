@@ -206,7 +206,7 @@ class ReferForm extends StatelessWidget {
                                 ),
                                 ),
                                 Positioned(
-                                  top: 27,
+                                  top: 25,
                                   left: 61,
                                   child: Text(
                                     "1",
@@ -241,7 +241,7 @@ class ReferForm extends StatelessWidget {
                                   ),
                                 ),
                                 Positioned(
-                                  top: 27,
+                                  top: 25,
                                   right: 66,
                                   child: Text(
                                     "2",
