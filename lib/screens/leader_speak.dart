@@ -35,11 +35,11 @@ class SamplePost extends StatelessWidget {
               backgroundImage: profileImage,
             ),
             title: Text(username),
-            trailing: Icon(Icons.more_horiz),
+            trailing: const Icon(Icons.more_horiz),
           ),
-          SizedBox(height: 10,),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0),
+          const SizedBox(height: 10,),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 14.0),
             child: Text(
               "Some Heading...",
               style: TextStyle(
@@ -48,37 +48,37 @@ class SamplePost extends StatelessWidget {
               ),
             ),
           ),
-          SizedBox(height: 5,),
+          const SizedBox(height: 5,),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14.0),
             child: Text(
               caption,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 14,
                 height: 1.1,
               ),
             ),
           ),
-          SizedBox(height: 20,),
+          const SizedBox(height: 20,),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
             child: Row(
               children: [
-                SizedBox(height: 40,),
+                const SizedBox(height: 40,),
                 IconButton(
                   icon: const Icon(Icons.thumb_up),
                   onPressed: () {
                     // Handle like action
                   },
                 ),
-                Text("Like"),
+                const Text("Like"),
                 IconButton(
                   icon: const Icon(Icons.comment),
                   onPressed: () {
                     // Handle comment action
                   },
                 ),
-                Text("Comment"),
+                const Text("Comment"),
               ],
             ),
           ),
@@ -150,7 +150,7 @@ class _LeaderSpeakState extends State<LeaderSpeak> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
     ));
 
@@ -170,7 +170,7 @@ class _LeaderSpeakState extends State<LeaderSpeak> {
                 height: 200, // Adjust the height to a reasonable size
               ),
             ),
-            SizedBox(height: 40,)
+            const SizedBox(height: 40,)
           ],
         ),
         leading: Builder(
@@ -187,8 +187,8 @@ class _LeaderSpeakState extends State<LeaderSpeak> {
               onTap: () {
                 Scaffold.of(context).openEndDrawer(); // Opens the end drawer
               },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
+              child: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
                   backgroundImage: AssetImage("assets/images/avatar1.png"),
                 ),
@@ -204,11 +204,11 @@ class _LeaderSpeakState extends State<LeaderSpeak> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 20,),
-            Align(
+            const SizedBox(height: 20,),
+            const Align(
               alignment: Alignment.centerLeft,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
+                padding: EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
                 child: Text(
                   "Leader Speak",
                   style: TextStyle(

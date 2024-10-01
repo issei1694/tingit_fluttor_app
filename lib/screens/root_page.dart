@@ -44,7 +44,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
     ));
 
@@ -65,10 +65,10 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
 
-            SizedBox(
+            const SizedBox(
               width: 20,
               child: Padding(
-                padding: const EdgeInsets.only(left: 9.0), // Adjust the padding as needed
+                padding: EdgeInsets.only(left: 9.0), // Adjust the padding as needed
                 child: Icon(Icons.notifications),
               ),
             ),
@@ -88,8 +88,8 @@ class _HomePageState extends State<HomePage> {
               onTap: () {
                 Scaffold.of(context).openEndDrawer(); // Opens the end drawer
               },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
+              child: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
                   backgroundImage: AssetImage("assets/images/play-button"),
                 ),
@@ -106,11 +106,11 @@ class _HomePageState extends State<HomePage> {
           children: [
             Row(
               children: [
-                SizedBox(width: 10,),
-                CircleAvatar(
+                const SizedBox(width: 10,),
+                const CircleAvatar(
                     backgroundImage: AssetImage('assets/images/avatar1.png'),
                   ),
-                SizedBox(width: 17,),
+                const SizedBox(width: 17,),
                 SizedBox(
                   width: screenWidth * 0.7, // Set the desired width
                   height: 50,
@@ -123,8 +123,8 @@ class _HomePageState extends State<HomePage> {
                       ),
                       elevation: 4, // Shadow
                     ).copyWith(
-                      textStyle: MaterialStateProperty.all(
-                        TextStyle(
+                      textStyle: WidgetStateProperty.all(
+                        const TextStyle(
                           fontSize: 17, // Text size
                           fontWeight: FontWeight.w500,
                         ),
@@ -137,7 +137,7 @@ class _HomePageState extends State<HomePage> {
                         builder: (context) {
                           return AlertDialog(
                             title: const Text("Create Post"),
-                            content: Column(
+                            content: const Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 TextField(

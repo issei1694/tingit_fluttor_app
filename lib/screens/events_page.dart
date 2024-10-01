@@ -27,29 +27,29 @@ class SamplePost extends StatelessWidget {
         children: [
           ListTile(
             title: Text(username,
-            style: TextStyle(
+            style: const TextStyle(
               fontWeight: FontWeight.w400,
             ),
             ),
-            trailing: Icon(Icons.more_horiz),
+            trailing: const Icon(Icons.more_horiz),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14.0),
             child: Text(
               caption,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 14,
                 height: 1.1,
               ),
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           GestureDetector(
             onDoubleTap: () {
               // Handle like action
             },
             child: Center(
-              child: Container(
+              child: SizedBox(
                 width: 330,
                 height: 300,
                 child: Image(
@@ -68,14 +68,14 @@ class SamplePost extends StatelessWidget {
                   onPressed: () {
                   },
                 ),
-                Text("Like"),
+                const Text("Like"),
                 IconButton(
                   icon: const Icon(Icons.comment),
                   onPressed: () {
                     // Handle comment action
                   },
                 ),
-                Text("Comment"),
+                const Text("Comment"),
               ],
             ),
           ),
@@ -111,7 +111,7 @@ class _EventsPageState extends State<EventsPage> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
     ));
 
@@ -131,7 +131,7 @@ class _EventsPageState extends State<EventsPage> {
                 height: 200,
               ),
             ),
-            SizedBox(height: 40),
+            const SizedBox(height: 40),
           ],
         ),
         leading: Builder(
@@ -148,8 +148,8 @@ class _EventsPageState extends State<EventsPage> {
               onTap: () {
                 Scaffold.of(context).openEndDrawer(); // Opens the end drawer
               },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
+              child: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
                   backgroundImage: AssetImage("assets/images/avatar1.png"),
                 ),
@@ -164,11 +164,11 @@ class _EventsPageState extends State<EventsPage> {
         padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
-            SizedBox(height: 12,),
-            Align(
+            const SizedBox(height: 12,),
+            const Align(
               alignment: Alignment.centerLeft,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
+                padding: EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
                 child: Text(
                   "Events",
                   style: TextStyle(

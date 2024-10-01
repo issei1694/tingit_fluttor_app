@@ -39,12 +39,12 @@ class SamplePost extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: 30), // Vertical space
+                const SizedBox(height: 30), // Vertical space
                 Padding(
                   padding: const EdgeInsets.only(left: 10.0),
                   child: RichText(
                     textAlign: TextAlign.start,
-                    text: TextSpan(
+                    text: const TextSpan(
                       children: [
                         TextSpan(
                           text: "Digital Marketing",
@@ -66,12 +66,12 @@ class SamplePost extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: 20), // Vertical space
-                Row(
+                const SizedBox(height: 20), // Vertical space
+                const Row(
                   children: [
                     SizedBox(width: 20,),
                     Padding(
-                      padding: const EdgeInsets.only(left: 10.0),
+                      padding: EdgeInsets.only(left: 10.0),
                       child: Text(
                         "Department",
                         style: TextStyle(
@@ -83,7 +83,7 @@ class SamplePost extends StatelessWidget {
                     ),
                     SizedBox(width: 80,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                             "Job Type",
                           style: TextStyle(
@@ -95,12 +95,12 @@ class SamplePost extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 1),
-                Row(
+                const SizedBox(height: 1),
+                const Row(
                   children: [
                     SizedBox(width: 20,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                           "Digital Marketing Studio",
                           style: TextStyle(
@@ -112,7 +112,7 @@ class SamplePost extends StatelessWidget {
                     ),
                     SizedBox(width: 18,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                           "Full Time",
                           style: TextStyle(
@@ -124,12 +124,12 @@ class SamplePost extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 20),
-                Row(
+                const SizedBox(height: 20),
+                const Row(
                   children: [
                     SizedBox(width: 20,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                           "Job Location",
                           style: TextStyle(
@@ -141,7 +141,7 @@ class SamplePost extends StatelessWidget {
                     ),
                     SizedBox(width: 40,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                           "Total Exp.",
                           style: TextStyle(
@@ -153,7 +153,7 @@ class SamplePost extends StatelessWidget {
                     ),
                     SizedBox(width: 20,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                           "No. of Position",
                           style: TextStyle(
@@ -165,12 +165,12 @@ class SamplePost extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 1),
-                Row(
+                const SizedBox(height: 1),
+                const Row(
                   children: [
                     SizedBox(width: 20,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                           "Noida",
                           style: TextStyle(
@@ -182,7 +182,7 @@ class SamplePost extends StatelessWidget {
                     ),
                     SizedBox(width: 87,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                           "Full Time",
                           style: TextStyle(
@@ -194,7 +194,7 @@ class SamplePost extends StatelessWidget {
                     ),
                     SizedBox(width: 58,),
                     Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
+                        padding: EdgeInsets.only(left: 10.0),
                         child: Text(
                           "1",
                           style: TextStyle(
@@ -206,11 +206,11 @@ class SamplePost extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 10,),
-                Row(
+                const SizedBox(height: 10,),
+                const Row(
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(left: 28.0),
+                      padding: EdgeInsets.only(left: 28.0),
                       child: Text(
                         "Job Description",
                         style: TextStyle(
@@ -222,12 +222,12 @@ class SamplePost extends StatelessWidget {
                     )
                   ],
                 ),
-                SizedBox(height: 10,),
-                SizedBox(
+                const SizedBox(height: 10,),
+                const SizedBox(
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 28.0),
+                        padding: EdgeInsets.only(left: 28.0),
                         child: Text(
                           "The ideal candidate will have a strong",
                           style: TextStyle(
@@ -241,11 +241,11 @@ class SamplePost extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 28.0),
+                        padding: EdgeInsets.only(left: 28.0),
                         child: Text(
                           "background in software engineering, with a",
                           style: TextStyle(
@@ -259,11 +259,11 @@ class SamplePost extends StatelessWidget {
                     ],
                   ),
                 ),
-            SizedBox(
+            const SizedBox(
               child: Row(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(left: 28.0),
+                    padding: EdgeInsets.only(left: 28.0),
                     child: Text(
                       "proven track record of delivering high-quality",
                       style: TextStyle(
@@ -277,11 +277,11 @@ class SamplePost extends StatelessWidget {
                 ],
               ),
             ),
-                SizedBox(
+                const SizedBox(
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 28.0),
+                        padding: EdgeInsets.only(left: 28.0),
                         child: Text(
                           "software solutions. You will work closely with",
                           style: TextStyle(
@@ -294,11 +294,11 @@ class SamplePost extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 28.0),
+                        padding: EdgeInsets.only(left: 28.0),
                         child: Text(
                           "our product managers, designers, and other",
                           style: TextStyle(
@@ -311,11 +311,11 @@ class SamplePost extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 28.0),
+                        padding: EdgeInsets.only(left: 28.0),
                         child: Text(
                           "engineers to build and maintain our core",
                           style: TextStyle(
@@ -328,11 +328,11 @@ class SamplePost extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   child: Row(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.only(left: 28.0),
+                        padding: EdgeInsets.only(left: 28.0),
                         child: Text(
                           "products.",
                           style: TextStyle(
@@ -345,7 +345,7 @@ class SamplePost extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: 20,),
+                const SizedBox(height: 20,),
 
               ],
             ),
@@ -383,7 +383,7 @@ class _referpageState extends State<referpage> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
     ));
 
@@ -403,7 +403,7 @@ class _referpageState extends State<referpage> {
                 height: 200, // Adjust the height to a reasonable size
               ),
             ),
-            SizedBox(height: 40,)
+            const SizedBox(height: 40,)
           ],
         ),
         leading: Builder(
@@ -420,8 +420,8 @@ class _referpageState extends State<referpage> {
               onTap: () {
                 Scaffold.of(context).openEndDrawer(); // Opens the end drawer
               },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
+              child: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
                   backgroundImage: AssetImage("assets/images/avatar1.png"),
                 ),
@@ -437,15 +437,15 @@ class _referpageState extends State<referpage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 0),
+            const SizedBox(height: 0),
             Row(
               children: [
-                SizedBox(width: 10,),
+                const SizedBox(width: 10,),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: RichText(
                     textAlign: TextAlign.start,
-                    text: TextSpan(
+                    text: const TextSpan(
                       children: [
                         TextSpan(
                           text: "Digital Marketing",
@@ -467,7 +467,7 @@ class _referpageState extends State<referpage> {
                     ),
                   ),
                 ),
-                SizedBox(width: 30),
+                const SizedBox(width: 30),
                 InkWell(
                   onTap: () {
                     Navigator.push(

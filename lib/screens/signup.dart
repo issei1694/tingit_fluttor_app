@@ -39,14 +39,14 @@ class _SignupPageState extends State<SignupPage> {
 
     if (name.isEmpty || email.isEmpty || password.isEmpty || confirmPassword.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Please fill out all fields')),
+        const SnackBar(content: Text('Please fill out all fields')),
       );
       return;
     }
 
     if (password != confirmPassword) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Passwords do not match')),
+        const SnackBar(content: Text('Passwords do not match')),
       );
       return;
     }
@@ -64,10 +64,10 @@ class _SignupPageState extends State<SignupPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(height: 0),
+                const SizedBox(height: 0),
                 Center(
                   child: Padding(
-                    padding: EdgeInsets.all(0),
+                    padding: const EdgeInsets.all(0),
                     child: Image.asset(
                       "assets/images/logo.png",
                       width: 300, // Adjust the width to a reasonable size
@@ -75,10 +75,10 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ),
                 ),
-                SizedBox(height: 0),
+                const SizedBox(height: 0),
                 RichText(
                   textAlign: TextAlign.center,
-                  text: TextSpan(
+                  text: const TextSpan(
                     children: [
                       TextSpan(
                         text: "Every interaction is an opportunity to create ",
@@ -98,20 +98,20 @@ class _SignupPageState extends State<SignupPage> {
                     ],
                   ),
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Container(
+                    SizedBox(
                       width: 200,
-                      child: Divider(
+                      child: const Divider(
                         color: Colors.black54,
                         thickness: 2,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: 0),
+                const SizedBox(height: 0),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -122,17 +122,17 @@ class _SignupPageState extends State<SignupPage> {
                         color: Colors.grey[700],
                       ),
                     ),
-                    SizedBox(width: 5),
+                    const SizedBox(width: 5),
                     TextButton(
                       onPressed: () {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => LoginScreen(),
+                            builder: (context) => const LoginScreen(),
                           ),
                         );
                       },
-                      child: Text(
+                      child: const Text(
                         "Log In",
                         style: TextStyle(
                           color: Colors.blue,
@@ -142,7 +142,7 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height:80,
                   child: Center(
                     child: Text(
@@ -154,33 +154,33 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ),
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 MyTextField(
                   controller: nameTextController,
                   hintText: 'Name',
                   obscureText: false,
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 MyTextField(
                   controller: emailTextController,
                   hintText: 'Email',
                   obscureText: false,
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 MyTextField(
                   controller: passwordTextController,
                   hintText: 'Password',
                   obscureText: true,
                 ),
-                SizedBox(height: 15),
+                const SizedBox(height: 15),
                 MyTextField(
                   controller: confirmPasswordTextController,
                   hintText: 'Confirm Password',
                   obscureText: true,
                 ),
                 
-                SizedBox(height: 25),
-                Column(
+                const SizedBox(height: 25),
+                const Column(
                   children: [
                     Row(
                       children: [
@@ -240,8 +240,8 @@ class _SignupPageState extends State<SignupPage> {
                   ],
                 ),
 
-                SizedBox(height: 20),
-                Center(
+                const SizedBox(height: 20),
+                const Center(
                   child: Text(
                     "By creating an account, I accept Tingg's",
                     style: TextStyle(
@@ -259,10 +259,10 @@ class _SignupPageState extends State<SignupPage> {
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => SignupPage(),
+                              builder: (context) => const SignupPage(),
                             ));
                       },
-                      child: Text(
+                      child: const Text(
                         "Terms of Service",
                         style: TextStyle(
                           color: Colors.blue,
@@ -282,10 +282,10 @@ class _SignupPageState extends State<SignupPage> {
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => SignupPage(),
+                              builder: (context) => const SignupPage(),
                             ));
                       },
-                      child: Text(
+                      child: const Text(
                         "Privacy Policy",
                         style: TextStyle(
                           color: Colors.blue,

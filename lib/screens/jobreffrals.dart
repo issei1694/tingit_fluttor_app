@@ -38,24 +38,24 @@ class SamplePost extends StatelessWidget {
                 ListTile(
                   title: Row(
                     children: [
-                      Text(
+                      const Text(
                         "Digital Marketing Manager",
                         style: TextStyle(
                           fontSize: 15,
                         ),
                       ),
-                      SizedBox(width: 15), // Adds some space between the text and the button
+                      const SizedBox(width: 15), // Adds some space between the text and the button
                       SizedBox(
                         height: 20,
                         width: 75,
                         child: ElevatedButton(
                           onPressed: () {},
                           style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            textStyle: TextStyle(fontSize: 12,),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            textStyle: const TextStyle(fontSize: 12,),
                             backgroundColor: Colors.orangeAccent,
                           ),
-                          child: Text("Immediate",
+                          child: const Text("Immediate",
                           style: TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
@@ -64,11 +64,11 @@ class SamplePost extends StatelessWidget {
                       ),
                     ],
                   ),
-                  trailing: Icon(Icons.more_vert_outlined),
+                  trailing: const Icon(Icons.more_vert_outlined),
                 ),
-                SizedBox(height: 0,),
-                Padding(
-                  padding: const EdgeInsets.only(left: 16.0), // Add some padding to align with ListTile content
+                const SizedBox(height: 0,),
+                const Padding(
+                  padding: EdgeInsets.only(left: 16.0), // Add some padding to align with ListTile content
                   child: Row(
                     children: [
                       Icon(Icons.person_2, size: 16, color: Colors.grey), // Example icon
@@ -80,38 +80,38 @@ class SamplePost extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: 20,),
+                const SizedBox(height: 20,),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 14.0),
                   child: Text(
                     caption,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 14,
                       height: 1.1,
                     ),
                   ),
                 ),
-                SizedBox(height: 15,),
+                const SizedBox(height: 15,),
                 ListTile(
                   subtitle: Row(
                     mainAxisAlignment: MainAxisAlignment.start, // Aligns the icons and texts to the start
                     children: [
-                      Icon(Icons.access_time, size: 16),
-                      SizedBox(width: 4),
-                      Text('Full Time', style: TextStyle(fontSize: 14)),
-                      SizedBox(width: 15),
-                      Icon(Icons.location_on, size: 16),
-                      SizedBox(width: 4),
-                      Text('Noida', style: TextStyle(fontSize: 14)),
-                      SizedBox(width: 105),
+                      const Icon(Icons.access_time, size: 16),
+                      const SizedBox(width: 4),
+                      const Text('Full Time', style: TextStyle(fontSize: 14)),
+                      const SizedBox(width: 15),
+                      const Icon(Icons.location_on, size: 16),
+                      const SizedBox(width: 4),
+                      const Text('Noida', style: TextStyle(fontSize: 14)),
+                      const SizedBox(width: 105),
                       GestureDetector(
                         onTap: () {
                           Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (context) => referpage()),
+                            MaterialPageRoute(builder: (context) => const referpage()),
                           );
                         },
-                        child: Row(
+                        child: const Row(
                           children: [
                             Text(
                               'REFER',
@@ -181,7 +181,7 @@ class _JobReferralState extends State<JobReferral> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
     ));
 
@@ -201,7 +201,7 @@ class _JobReferralState extends State<JobReferral> {
                 height: 200, // Adjust the height to a reasonable size
               ),
             ),
-            SizedBox(height: 40,)
+            const SizedBox(height: 40,)
           ],
         ),
         leading: Builder(
@@ -218,8 +218,8 @@ class _JobReferralState extends State<JobReferral> {
               onTap: () {
                 Scaffold.of(context).openEndDrawer(); // Opens the end drawer
               },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
+              child: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
                   backgroundImage: AssetImage("assets/images/avatar1.png"),
                 ),
@@ -235,12 +235,12 @@ class _JobReferralState extends State<JobReferral> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 0),
+            const SizedBox(height: 0),
             Align(
               alignment: Alignment.centerLeft,
               child: RichText(
                 textAlign: TextAlign.start,
-                text: TextSpan(
+                text: const TextSpan(
                   children: [
                     TextSpan(
                       text: "More / ",
@@ -262,12 +262,12 @@ class _JobReferralState extends State<JobReferral> {
                 ),
               ),
             ),
-            SizedBox(height: 16,),
+            const SizedBox(height: 16,),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const SizedBox(width: 25),
-                Text(
+                const Text(
                   "Jobs",
                   style: TextStyle(
                     fontSize: 16,
@@ -281,11 +281,11 @@ class _JobReferralState extends State<JobReferral> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => JobReferral2(),
+                        builder: (context) => const JobReferral2(),
                       ),
                     );
                   },
-                  child: Text(
+                  child: const Text(
                     "My Referrals",
                     style: TextStyle(
                       fontSize: 16,
@@ -300,11 +300,11 @@ class _JobReferralState extends State<JobReferral> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Savedjobs(),
+                        builder: (context) => const Savedjobs(),
                       ),
                     );
                   },
-                  child: Text(
+                  child: const Text(
                     "Saved Jobs",
                     style: TextStyle(
                       fontSize: 16,
@@ -316,24 +316,24 @@ class _JobReferralState extends State<JobReferral> {
                 const SizedBox(width: 10),
               ],
             ),
-            SizedBox(height: 1),
+            const SizedBox(height: 1),
             Center(
-              child: Container(
+              child: SizedBox(
                 width: 340, // Width of the grey line
                 child: Stack(
                   alignment: Alignment.centerLeft, // Align to the left
                   children: [
                     // Grey line
-                    Divider(
+                    const Divider(
                       color: Colors.grey,
                       thickness: 2,
                       endIndent: 0,
                       indent: 0,
                     ),
                     // Blue line aligned to the left on top of the grey line
-                    Container(
+                    SizedBox(
                       width: 100.5, // Width of the blue line
-                      child: Divider(
+                      child: const Divider(
                         color: Colors.blue,
                         thickness: 2,
                         endIndent: 24.5, // Set to align left within the 340 width

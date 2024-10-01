@@ -103,7 +103,7 @@ class SamplePost extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => JobReferral(),
+                      builder: (context) => const JobReferral(),
                     ),
                   );
                 }
@@ -111,7 +111,7 @@ class SamplePost extends StatelessWidget {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => BirthAnnouncements(),
+                      builder: (context) => const BirthAnnouncements(),
                     ),
                   );
                 }
@@ -125,7 +125,7 @@ class SamplePost extends StatelessWidget {
                       color: Colors.black.withOpacity(0.2),
                       spreadRadius: 3,
                       blurRadius: 5,
-                      offset: Offset(0, 5), // Shadow position
+                      offset: const Offset(0, 5), // Shadow position
                     ),
                   ],
                 ),
@@ -139,7 +139,7 @@ class SamplePost extends StatelessWidget {
                         size: 40,
                         color: Colors.blue,
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
                         items[index], // Display the item
                         style: const TextStyle(color: Colors.black),
@@ -160,25 +160,25 @@ class SamplePost extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SizedBox(height: 20),
-        Text(
+        const SizedBox(height: 20),
+        const Text(
           'Productivity',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         buildGrid(items1, icons1),
-        SizedBox(height: 20),
-        Text(
+        const SizedBox(height: 20),
+        const Text(
           'Our People',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         buildGrid(items2, icons2),
-        SizedBox(height: 20),
-        Text(
+        const SizedBox(height: 20),
+        const Text(
           'Records and Recognition',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         buildGrid(items3, icons3),
-        Text(
+        const Text(
           'Celebrations',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
@@ -218,7 +218,7 @@ class _MorepageState extends State<Morepage> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
     ));
 
@@ -238,7 +238,7 @@ class _MorepageState extends State<Morepage> {
                 height: 200, // Adjust the height to a reasonable size
               ),
             ),
-            SizedBox(height: 40,)
+            const SizedBox(height: 40,)
           ],
         ),
         leading: Builder(
@@ -255,8 +255,8 @@ class _MorepageState extends State<Morepage> {
               onTap: () {
                 Scaffold.of(context).openEndDrawer(); // Opens the end drawer
               },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
+              child: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
                   backgroundImage: AssetImage("assets/images/avatar1.png"),
                 ),
@@ -272,11 +272,11 @@ class _MorepageState extends State<Morepage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 20,),
-            Align(
+            const SizedBox(height: 20,),
+            const Align(
               alignment: Alignment.centerLeft,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
+                padding: EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
                 child: Text(
                   "More",
                   style: TextStyle(

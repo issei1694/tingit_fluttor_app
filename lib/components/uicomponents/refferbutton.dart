@@ -15,7 +15,7 @@ class MyReferButton extends StatelessWidget {
     return Align(
       alignment: Alignment.center, // Align button to center
       child: Container(
-        constraints: BoxConstraints(maxWidth: 60,
+        constraints: const BoxConstraints(maxWidth: 60,
           maxHeight: 30,), // Set max width
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(

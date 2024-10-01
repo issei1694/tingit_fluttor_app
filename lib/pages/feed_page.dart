@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:tinggit/screens/service_api_call.dart'; 
+// import 'package:tinggit/screens/service_api_call.dart'; 
 
 import '../services/api_service.dart'; 
 
 
  
 
-class HelloScreen extends StatefulWidget { 
+class HelloScreen extends StatefulWidget {
+  const HelloScreen({super.key});
+ 
 
   @override 
 
@@ -44,7 +46,7 @@ class _HelloScreenState extends State<HelloScreen> {
 
       appBar: AppBar( 
 
-        title: Text('Hello Screen'), 
+        title: const Text('Hello Screen'), 
         
       ), 
 
@@ -58,7 +60,7 @@ class _HelloScreenState extends State<HelloScreen> {
 
             // Show a loading indicator while waiting for data 
 
-            return Center(child: CircularProgressIndicator()); 
+            return const Center(child: CircularProgressIndicator()); 
 
           } else if (snapshot.hasError) { 
 
@@ -90,7 +92,7 @@ class _HelloScreenState extends State<HelloScreen> {
 
             // Fallback for unexpected states 
 
-            return Center(child: Text('No data available')); 
+            return const Center(child: Text('No data available')); 
 
           } 
 

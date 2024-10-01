@@ -13,6 +13,8 @@ class ReferForm extends StatelessWidget {
   final ContactNumberTextController = TextEditingController();
   final EmailTextController = TextEditingController();
 
+  ReferForm({super.key});
+
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +32,7 @@ class ReferForm extends StatelessWidget {
                   Container(
                     color: Colors.lightBlueAccent,
                     height: 50, // Give it a height to be visible
-                    child: Center(
+                    child: const Center(
                       child: Text(
                         "Referral Questions",
                         style: TextStyle(
@@ -64,7 +66,7 @@ class ReferForm extends StatelessWidget {
                                   color: Colors.black.withOpacity(0.2), // Shadow color
                                   spreadRadius: 2, // Spread radius
                                   blurRadius: 5, // Blur radius
-                                  offset: Offset(0, 3), // Shadow position
+                                  offset: const Offset(0, 3), // Shadow position
                                 ),
                               ],
                             ),
@@ -72,7 +74,7 @@ class ReferForm extends StatelessWidget {
                               child: Transform.scale(
                                 scale: 0.6, // Scale down the icon
                                 child: IconButton(
-                                  icon: Icon(Icons.arrow_back_ios),
+                                  icon: const Icon(Icons.arrow_back_ios),
                                   color: Colors.grey, // Set icon color
                                   onPressed: () {
                                     // Handle button press
@@ -92,7 +94,7 @@ class ReferForm extends StatelessWidget {
                                   color: Colors.black.withOpacity(0.2), // Shadow color
                                   spreadRadius: 2, // Spread radius
                                   blurRadius: 5, // Blur radius
-                                  offset: Offset(0, 3), // Shadow position
+                                  offset: const Offset(0, 3), // Shadow position
                                 ),
                               ],
                             ),
@@ -100,7 +102,7 @@ class ReferForm extends StatelessWidget {
                               child: Transform.scale(
                                 scale: 0.6, // Scale down the icon
                                 child: IconButton(
-                                  icon: Icon(Icons.arrow_forward_ios),
+                                  icon: const Icon(Icons.arrow_forward_ios),
                                   color: Colors.white, // Set icon color
                                   onPressed: () {
                                     // Handle button press
@@ -120,11 +122,11 @@ class ReferForm extends StatelessWidget {
                                   color: Colors.black.withOpacity(0.2), // Shadow color
                                   spreadRadius: 2, // Spread radius
                                   blurRadius: 5, // Blur radius
-                                  offset: Offset(0, 3), // Shadow position
+                                  offset: const Offset(0, 3), // Shadow position
                                 ),
                               ],
                             ),
-                            child: Center(
+                            child: const Center(
                               child: Text(
                                 "Reset",
                                 style: TextStyle(
@@ -144,11 +146,11 @@ class ReferForm extends StatelessWidget {
                                   color: Colors.black.withOpacity(0.2), // Shadow color
                                   spreadRadius: 2, // Spread radius
                                   blurRadius: 5, // Blur radius
-                                  offset: Offset(0, 3), // Shadow position
+                                  offset: const Offset(0, 3), // Shadow position
                                 ),
                               ],
                             ),
-                            child: Center(
+                            child: const Center(
                               child: Text(
                                 "Reset",
                                 style: TextStyle(
@@ -177,7 +179,7 @@ class ReferForm extends StatelessWidget {
                                   color: Colors.black.withOpacity(0.2), // Shadow color
                                   spreadRadius: 2, // Spread radius
                                   blurRadius: 5, // Blur radius
-                                  offset: Offset(0, 3), // Shadow position
+                                  offset: const Offset(0, 3), // Shadow position
                                 ),
                               ],
                             ),
@@ -189,13 +191,13 @@ class ReferForm extends StatelessWidget {
                                   child: Container(
                                     width: 30,
                                     height: 30,
-                                    decoration: BoxDecoration(
+                                    decoration: const BoxDecoration(
                                       color: Colors.indigo,
                                       shape: BoxShape.circle,
                                     ),
                                   ),
                                 ),
-                                Positioned(
+                                const Positioned(
                                   top: 54,
                                   left: 20,
                                 child: Text(
@@ -205,7 +207,7 @@ class ReferForm extends StatelessWidget {
                                   ),
                                 ),
                                 ),
-                                Positioned(
+                                const Positioned(
                                   top: 25,
                                   left: 61,
                                   child: Text(
@@ -223,13 +225,13 @@ class ReferForm extends StatelessWidget {
                                   child: Container(
                                     width: 30,
                                     height: 30,
-                                    decoration: BoxDecoration(
+                                    decoration: const BoxDecoration(
                                       color: Colors.grey,
                                       shape: BoxShape.circle,
                                     ),
                                   ),
                                 ),
-                                Positioned(
+                                const Positioned(
                                   top: 54,
                                   right: 20,
                                   child: Text(
@@ -240,7 +242,7 @@ class ReferForm extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                Positioned(
+                                const Positioned(
                                   top: 25,
                                   right: 66,
                                   child: Text(
@@ -262,49 +264,49 @@ class ReferForm extends StatelessWidget {
                   ),
                   Column(
                     children: [
-                      SizedBox(height: 35),
+                      const SizedBox(height: 35),
                       MyTextField(
                         controller: ReferralCodeTextController,
                         hintText: 'Referral code',
                         obscureText: false,
                       ),
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
                       MyTextField(
                         controller: ReferralByTextController,
                         hintText: 'Referral By',
                         obscureText: true,
                       ),
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
                       MyTextField(
                         controller: FirstNameTextController,
                         hintText: 'First Name',
                         obscureText: false,
                       ),
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
                       MyTextField(
                         controller: LastNameTextController,
                         hintText: 'Last Name',
                         obscureText: false,
                       ),
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
                       MyTextField(
                         controller: AadhaarNumberTextController,
                         hintText: 'Aadhaar Number',
                         obscureText: false,
                       ),
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
                       MyTextField(
                         controller: DOBTextController,
                         hintText: 'DOB',
                         obscureText: false,
                       ),
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
                       MyTextField(
                         controller: ContactNumberTextController,
                         hintText: 'Contact Number',
                         obscureText: false,
                       ),
-                      SizedBox(height: 15),
+                      const SizedBox(height: 15),
                       MyTextField(
                         controller: EmailTextController,
                         hintText: 'Email',

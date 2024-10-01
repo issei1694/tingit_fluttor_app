@@ -52,7 +52,7 @@ class CustomNavigationDrawer extends StatelessWidget {
     switch (index) {
       case 0:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => HomePage()));
+            context, MaterialPageRoute(builder: (context) => const HomePage()));
         break;
       default:
         Navigator.pop(context);
@@ -62,16 +62,16 @@ class CustomNavigationDrawer extends StatelessWidget {
 
   Widget headerWidget() {
     const url = 'https://www.istockphoto.com/vector/grand-canyon-national-park-poster-with-canyon-walls-and-colorado-river-vector-gm1857065894-552298436';
-    return Row(
+    return const Row(
       children: [
         CircleAvatar(
           radius: 40,
           backgroundImage: AssetImage("assets/images/avatar1.png"),
         ),
-        const SizedBox(width: 10), // Reduced space
+        SizedBox(width: 10), // Reduced space
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
               'Person name',
               style: TextStyle(

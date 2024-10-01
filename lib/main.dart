@@ -10,7 +10,7 @@ void main() {
   setupLogging();
 
   // Run the app
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: Colors.white,
       ),
-      home: LoginScreen(),
+      home: const LoginScreen(),
     );
   }
 }

@@ -28,8 +28,8 @@ class SamplePost extends StatelessWidget {
   Widget build(BuildContext context) {
     return Builder(
         builder: (context) {
-          return Card(
-            margin: const EdgeInsets.symmetric(vertical: 8.0),
+          return const Card(
+            margin: EdgeInsets.symmetric(vertical: 8.0),
             elevation: 5,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +82,7 @@ class _SavedjobsState extends State<Savedjobs> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
     ));
 
@@ -102,7 +102,7 @@ class _SavedjobsState extends State<Savedjobs> {
                 height: 200, // Adjust the height to a reasonable size
               ),
             ),
-            SizedBox(height: 40,)
+            const SizedBox(height: 40,)
           ],
         ),
         leading: Builder(
@@ -119,8 +119,8 @@ class _SavedjobsState extends State<Savedjobs> {
               onTap: () {
                 Scaffold.of(context).openEndDrawer(); // Opens the end drawer
               },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
+              child: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
                   backgroundImage: AssetImage("assets/images/avatar1.png"),
                 ),
@@ -136,12 +136,12 @@ class _SavedjobsState extends State<Savedjobs> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 0),
+            const SizedBox(height: 0),
             Align(
               alignment: Alignment.centerLeft,
               child: RichText(
                 textAlign: TextAlign.start,
-                text: TextSpan(
+                text: const TextSpan(
                   children: [
                     TextSpan(
                       text: "More / ",
@@ -163,7 +163,7 @@ class _SavedjobsState extends State<Savedjobs> {
                 ),
               ),
             ),
-            SizedBox(height: 16,),
+            const SizedBox(height: 16,),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -173,11 +173,11 @@ class _SavedjobsState extends State<Savedjobs> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => JobReferral(),
+                        builder: (context) => const JobReferral(),
                       ),
                     );
                   },
-                  child: Text(
+                  child: const Text(
                     "Jobs",
                     style: TextStyle(
                       fontSize: 16,
@@ -192,11 +192,11 @@ class _SavedjobsState extends State<Savedjobs> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => JobReferral2(),
+                        builder: (context) => const JobReferral2(),
                       ),
                     );
                   },
-                  child: Text(
+                  child: const Text(
                     "My Referrals",
                     style: TextStyle(
                       fontSize: 16,
@@ -206,7 +206,7 @@ class _SavedjobsState extends State<Savedjobs> {
                   ),
                 ),
                 const SizedBox(width: 25),
-                Text(
+                const Text(
                   "Saved Jobs",
                   style: TextStyle(
                     fontSize: 16,
@@ -217,15 +217,15 @@ class _SavedjobsState extends State<Savedjobs> {
                 const SizedBox(width: 10),
               ],
             ),
-            SizedBox(height: 1),
+            const SizedBox(height: 1),
             Center(
-              child: Container(
+              child: SizedBox(
                 width: 340, // Width of the grey line
                 child: Stack(
                   alignment: Alignment.centerRight, // Align to the right
                   children: [
                     // Grey line
-                    Divider(
+                    const Divider(
                       color: Colors.grey,
                       thickness: 2,
                       endIndent: 0,
@@ -234,9 +234,9 @@ class _SavedjobsState extends State<Savedjobs> {
                     // Blue line aligned to the right on top of the grey line
                     Positioned(
                       right: 0,
-                      child: Container(
+                      child: SizedBox(
                         width: 100.5, // Width of the blue line
-                        child: Divider(
+                        child: const Divider(
                           color: Colors.blue,
                           thickness: 2,
                           endIndent: 0,

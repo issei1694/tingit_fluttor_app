@@ -41,18 +41,18 @@ class SamplePost extends StatelessWidget {
                       SizedBox(
                           width: 180,
                       child: Text(username)),
-                      SizedBox(width: 10), // Adds some space between the text and the button
+                      const SizedBox(width: 10), // Adds some space between the text and the button
                       SizedBox(
                         height: 30,
                         width: 85,
                         child: ElevatedButton(
                           onPressed: () {},
                           style: ElevatedButton.styleFrom(
-                            padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                            textStyle: TextStyle(fontSize: 12,),
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            textStyle: const TextStyle(fontSize: 12,),
                             backgroundColor: Colors.orangeAccent,
                           ),
-                          child: Text("Immediate",
+                          child: const Text("Immediate",
                             style: TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
@@ -62,19 +62,19 @@ class SamplePost extends StatelessWidget {
                       ),
                     ],
                   ),
-                  trailing: Icon(Icons.more_vert_outlined),
+                  trailing: const Icon(Icons.more_vert_outlined),
                 ),
-                SizedBox(height: 0),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                const SizedBox(height: 0),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.0),
                   child: Text(
                     "Data Scientist", // Replace with your subheading
                     style: TextStyle(fontSize: 14, color: Colors.grey),
                   ),
                 ),
-                SizedBox(height: 20),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                const SizedBox(height: 20),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -97,23 +97,23 @@ class SamplePost extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: 1),
+                const SizedBox(height: 1),
                 ListTile(
                   subtitle: Row(
                     mainAxisAlignment: MainAxisAlignment.start, // Aligns the icons and texts to the start
                     children: [
-                      SizedBox(width: 233),
-                      Icon(Icons.chat, size: 16, color: Colors.blue),
+                      const SizedBox(width: 233),
+                      const Icon(Icons.chat, size: 16, color: Colors.blue),
                       TextButton(
                         onPressed: () {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => ChatScreen(),
+                              builder: (context) => const ChatScreen(),
                             ),
                           );
                         },
-                        child: Text(
+                        child: const Text(
                           "CHAT",
                           style: TextStyle(
                             color: Colors.blue,
@@ -171,7 +171,7 @@ class _JobReferral2State extends State<JobReferral2> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.white,
     ));
 
@@ -191,7 +191,7 @@ class _JobReferral2State extends State<JobReferral2> {
                 height: 200, // Adjust the height to a reasonable size
               ),
             ),
-            SizedBox(height: 40,)
+            const SizedBox(height: 40,)
           ],
         ),
         leading: Builder(
@@ -208,8 +208,8 @@ class _JobReferral2State extends State<JobReferral2> {
               onTap: () {
                 Scaffold.of(context).openEndDrawer(); // Opens the end drawer
               },
-              child: Padding(
-                padding: const EdgeInsets.only(right: 16.0),
+              child: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
                   backgroundImage: AssetImage("assets/images/avatar1.png"),
                 ),
@@ -225,12 +225,12 @@ class _JobReferral2State extends State<JobReferral2> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 0),
+            const SizedBox(height: 0),
             Align(
               alignment: Alignment.centerLeft,
               child: RichText(
                 textAlign: TextAlign.start,
-                text: TextSpan(
+                text: const TextSpan(
                   children: [
                     TextSpan(
                       text: "More / ",
@@ -252,7 +252,7 @@ class _JobReferral2State extends State<JobReferral2> {
                 ),
               ),
             ),
-            SizedBox(height: 16,),
+            const SizedBox(height: 16,),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -262,11 +262,11 @@ class _JobReferral2State extends State<JobReferral2> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => JobReferral(),
+                        builder: (context) => const JobReferral(),
                       ),
                     );
                   },
-                  child: Text(
+                  child: const Text(
                     "Jobs",
                     style: TextStyle(
                       fontSize: 16,
@@ -276,7 +276,7 @@ class _JobReferral2State extends State<JobReferral2> {
                   ),
                 ),
                 const SizedBox(width: 25),
-                Text(
+                const Text(
                   "My Refferals",
                   style: TextStyle(
                     fontSize: 16,
@@ -290,11 +290,11 @@ class _JobReferral2State extends State<JobReferral2> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Savedjobs(),
+                        builder: (context) => const Savedjobs(),
                       ),
                     );
                   },
-                  child: Text(
+                  child: const Text(
                     "Saved Jobs",
                     style: TextStyle(
                       fontSize: 16,
@@ -307,24 +307,24 @@ class _JobReferral2State extends State<JobReferral2> {
               ],
             ),
 
-            SizedBox(height: 1),
+            const SizedBox(height: 1),
             Center(
-              child: Container(
+              child: SizedBox(
                 width: 340, // Width of the grey line
                 child: Stack(
                   alignment: Alignment.center, // Align center
                   children: [
                     // Grey line
-                    Divider(
+                    const Divider(
                       color: Colors.grey,
                       thickness: 2,
                       endIndent: 0,
                       indent: 0,
                     ),
                     // Blue line centered on top of the grey line
-                    Container(
+                    SizedBox(
                       width: 100.5, // Width of the blue line
-                      child: Divider(
+                      child: const Divider(
                         color: Colors.blue,
                         thickness: 2,
                         endIndent: 0,

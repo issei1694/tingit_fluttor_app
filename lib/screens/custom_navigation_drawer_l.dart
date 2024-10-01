@@ -59,23 +59,23 @@ class CustomNavigationDrawerl extends StatelessWidget {
     switch (index) {
       case 0:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => HomePage()));
+            context, MaterialPageRoute(builder: (context) => const HomePage()));
         break;
       case 1:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => LeaderSpeak()));
+            context, MaterialPageRoute(builder: (context) => const LeaderSpeak()));
         break;
       case 2:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => HomePage()));
+            context, MaterialPageRoute(builder: (context) => const HomePage()));
         break;
       case 4:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => EventsPage()));
+            context, MaterialPageRoute(builder: (context) => const EventsPage()));
         break;
       case 5:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => Morepage()));
+            context, MaterialPageRoute(builder: (context) => const Morepage()));
         break;
     // Add more cases as needed
       default:
@@ -86,9 +86,9 @@ class CustomNavigationDrawerl extends StatelessWidget {
 
   Widget headerWidget() {
     const url = 'https://www.istockphoto.com/vector/grand-canyon-national-park-poster-with-canyon-walls-and-colorado-river-vector-gm1857065894-552298436';
-    return Row(
+    return const Row(
       children: [
-        const SizedBox(width: 10), // Reduced space
+        SizedBox(width: 10), // Reduced space
       ],
     );
   }

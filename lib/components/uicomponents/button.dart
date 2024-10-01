@@ -15,7 +15,7 @@ class MyButton extends StatelessWidget {
     return Align(
       alignment: Alignment.center, // Align button to center
       child: Container(
-        constraints: BoxConstraints(maxWidth: 329,
+        constraints: const BoxConstraints(maxWidth: 329,
         maxHeight: 59,), // Set max width
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(

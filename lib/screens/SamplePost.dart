@@ -49,23 +49,23 @@ class _SamplePostState extends State<SamplePost> {
               backgroundImage: widget.profileImage,
             ),
             title: Text(widget.username),
-            trailing: Icon(Icons.more_horiz),
+            trailing: const Icon(Icons.more_horiz),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14.0),
             child: Text(
               widget.caption,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 14,
                 height: 1.1,
               ),
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           GestureDetector(
             onDoubleTap: _toggleLike, // Handle double-tap to like
             child: Center(
-              child: Container(
+              child: SizedBox(
                 width: 330,
                 height: 300,
                 child: Image(
