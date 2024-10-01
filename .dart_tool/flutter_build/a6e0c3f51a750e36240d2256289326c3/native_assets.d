@@ -1,0 +1,1 @@
+ D:\\THP\ Projects\\tinggit-flutter-application\\.dart_tool\\flutter_build\\a6e0c3f51a750e36240d2256289326c3\\native_assets.yaml: 

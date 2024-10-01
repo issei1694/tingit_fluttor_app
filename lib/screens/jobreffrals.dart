@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tinggit/screens/referpage.dart';
@@ -6,9 +5,8 @@ import 'package:tinggit/screens/savedjobs.dart';
 import 'custom_navigation_drawer_l.dart';
 import 'jobRefrral2.dart';
 import '../models/model.dart' as custom_model;
-import '../models/model.dart';
 import 'navigation_drawer.dart';
-import 'package:http/http.dart' as http;// Import the NavigationDrawer
+// Import the NavigationDrawer
 
 class SamplePost extends StatelessWidget {
   final ImageProvider profileImage;
@@ -317,14 +315,14 @@ class _JobReferralState extends State<JobReferral> {
               ],
             ),
             const SizedBox(height: 1),
-            Center(
+            const Center(
               child: SizedBox(
                 width: 340, // Width of the grey line
                 child: Stack(
                   alignment: Alignment.centerLeft, // Align to the left
                   children: [
                     // Grey line
-                    const Divider(
+                    Divider(
                       color: Colors.grey,
                       thickness: 2,
                       endIndent: 0,
@@ -333,7 +331,7 @@ class _JobReferralState extends State<JobReferral> {
                     // Blue line aligned to the left on top of the grey line
                     SizedBox(
                       width: 100.5, // Width of the blue line
-                      child: const Divider(
+                      child: Divider(
                         color: Colors.blue,
                         thickness: 2,
                         endIndent: 24.5, // Set to align left within the 340 width

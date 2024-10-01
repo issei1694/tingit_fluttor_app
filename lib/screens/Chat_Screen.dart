@@ -19,13 +19,13 @@ class SamplePost extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
+    return const Card(
+      margin: EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
       elevation: 5,
       child: SizedBox(
         height: 600,
         width: double.infinity,
-        child: const Center(
+        child: Center(
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

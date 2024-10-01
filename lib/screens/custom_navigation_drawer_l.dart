@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tinggit/screens/events_page.dart';
-import 'package:tinggit/screens/jobreffrals.dart';
 import 'package:tinggit/screens/morepage.dart';
-import 'package:tinggit/screens/people.dart';
 import 'package:tinggit/screens/leader_speak.dart';
 import 'package:tinggit/screens/root_page.dart'; // Import the LeaderSpeak page
 
@@ -59,7 +57,7 @@ class CustomNavigationDrawerl extends StatelessWidget {
     switch (index) {
       case 0:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => const HomePage()));
+            context, MaterialPageRoute(builder: (context) => const RootPage()));
         break;
       case 1:
         Navigator.push(
@@ -67,7 +65,7 @@ class CustomNavigationDrawerl extends StatelessWidget {
         break;
       case 2:
         Navigator.push(
-            context, MaterialPageRoute(builder: (context) => const HomePage()));
+            context, MaterialPageRoute(builder: (context) => const RootPage()));
         break;
       case 4:
         Navigator.push(

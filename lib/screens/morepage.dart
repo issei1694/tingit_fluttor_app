@@ -5,7 +5,6 @@ import 'package:tinggit/screens/birth_announcements.dart';
 import 'package:tinggit/screens/jobreffrals.dart';
 import 'custom_navigation_drawer_l.dart';
 import '../models/model.dart' as custom_model;
-import '../models/model.dart';
 import 'navigation_drawer.dart';
 import 'package:http/http.dart' as http;// Import the NavigationDrawer
 

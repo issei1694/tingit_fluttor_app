@@ -130,7 +130,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const HomePage(), // Placeholder for homescreen
+                        builder: (context) => const RootPage(), // Placeholder for homescreen
                         // builder: (context) => ApiCalling(), // Placeholder for homescreen
                       ),
                     );

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tinggit/components/uicomponents/text_field.dart';
 
-import '../components/uicomponents/button.dart';
 import 'loginscreen.dart';
 
 class SignupPage extends StatefulWidget {
@@ -99,12 +98,12 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                 ),
                 const SizedBox(height: 10),
-                Row(
+                const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SizedBox(
                       width: 200,
-                      child: const Divider(
+                      child: Divider(
                         color: Colors.black54,
                         thickness: 2,
                       ),

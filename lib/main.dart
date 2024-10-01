@@ -1,10 +1,8 @@
 // main.dart
 import 'package:flutter/material.dart';
-import 'package:logging/logging.dart';
 import 'package:tinggit/utils/log_setup.dart';
 import 'package:tinggit/screens/loginscreen.dart';
-import 'log_setup.dart';
-
+import 'package:json_dynamic_widget/json_dynamic_widget.dart';
 void main() {
   // Set up logging
   setupLogging();

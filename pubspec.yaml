@@ -11,9 +11,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  json_dynamic_widget: ^7.3.1+1  # This should not be nested
   logging: ^1.0.2 # Ensure this version matches the latest version compatible with your project
   flutter_svg: ^2.0.7
-
   http: ^1.2.2
   shared_preferences: ^2.0.15
   collection: ^1.18.0

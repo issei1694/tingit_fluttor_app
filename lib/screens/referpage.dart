@@ -1,16 +1,11 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:tinggit/screens/refer_form.dart';
 import 'package:tinggit/components/uicomponents/refferbutton.dart';
 import 'package:tinggit/screens/rightslideroute.dart';
 import 'custom_navigation_drawer_l.dart';
-import 'jobRefrral2.dart';
-import 'jobreffrals.dart';
 import '../models/model.dart' as custom_model;
-import '../models/model.dart';
 import 'navigation_drawer.dart';
-import 'package:http/http.dart' as http;
 
 class SamplePost extends StatelessWidget {
   final ImageProvider profileImage;

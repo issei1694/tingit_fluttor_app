@@ -1,46 +1,50 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'SamplePost.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 import 'custom_navigation_drawer_l.dart';
-import '../models/model.dart' as custom_model;
-import 'navigation_drawer.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'post_model.dart'; // Import your post model
 
-import 'SamplePost.dart'; // Make sure to import the updated SamplePost widget
-
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class RootPage extends StatefulWidget {
+  const RootPage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  _RootPageState createState() => _RootPageState();
 }
 
-class _HomePageState extends State<HomePage> {
-  List<custom_model.SamplePosts> samplePosts = [];
-  bool isLoading = true;
+class _RootPageState extends State<RootPage> {
+  late Future<List<Post>> futurePosts;
 
-  final List<Map<String, String>> _posts = [
-    {
-      'profileImage': 'assets/images/avatar1.png',
-      'username': 'Vikram Thakur',
-      'postImage': 'assets/images/post1.webp',
-      'caption': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-      'profileImage': 'assets/images/avatar2.png',
-      'username': 'Satyam Sahu',
-      'postImage': 'assets/images/post2.webp',
-      'caption': 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat ',
-    },
-    {
-      'profileImage': 'assets/images/avatar1.png',
-      'username': 'Himanshu Sharma',
-      'postImage': 'assets/images/post3.webp',
-      'caption': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'heading': 'Heading 3',
-    },
-    // Add more post data here
-  ];
+  final String apiUrl = 'https://gatewayapi.eela.tech/api/v1/posts?app=1234560';
+  final String token = 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzIiwianRpIjoiMTRjYzM5YTVkZDI2ZWUxMTQyMWE5M2JiNzg2MGE5YTEwMDFhMjliMDQ5YzViMzg0OTE4OTVlNGI5MjhiNTAxMzAyNjM0N2QyYTVjNDZlMTgiLCJpYXQiOjE3MTgxOTMwMTMuMDQzNzcyLCJuYmYiOjE3MTgxOTMwMTMuMDQzNzc1LCJleHAiOjE3NDk3MjkwMTMuMDQwNjg4LCJzdWIiOiIxMTUiLCJzY29wZXMiOltdfQ.JyuCOB2GLb3YfYlebhnMNxi92rqmE1s9o8LXeXq9Q_hkLX67m7yuWgFLufIuoLoh1n3SIv9MKlK6hGdlsUmRN3v2U-0o8UpheIaDHvvCGsoHcti5ct7U86gF7KBRuXlL9qWLs-N7dhsmjX_qj6I8hJhDcGoeGBa0vDCX8vILyvjWJTL-aS3cUQ37hMYz2K41FzdRDeB_l4FzeICFcsoGUfLl1BwkYD-jnhsuQ7sCxeR7cC83jZm3aUxT5ZQ8hHvV8vq0tFe60R-ieuKg1UvQJjqxnn2Kh-EkV5rGBEhgXVgnnmkK55U99a5b0dnPwd1ImsrXGHbft4_X81gQl-mnPT7zrgEAum4tNBvEFm1THERKfj2omikF8gi2-xFoQxnXjgxY3CwJS5zSMf0nu2cS7OQ3pclGZojshybfCDotugxlWqgksD5nNr56AruesvRnAsv2QEtC7OvhRLoZBp3F1rx4-Dum0lg5NnjdvyYiFbF-0M1_KVjiAwLAzVjVOO6HXs1NB5ipm3ev72hAAEEuNCW0uVROR-iTBj5Q4yFU6Eu5jCKbVur3BHeXkU-gWQfWkYQu89pIU9yrXkeI3BO5os4zxvG3OObmhf4et7lAqwE-eDgfzlKDkf1IBnOOzg7bpoHI_hBXCvhonlQLJKDQlGIb4DONwBqrwHVQ-RttkKc'; // Truncated for readability
+
+  @override
+  void initState() {
+    super.initState();
+    futurePosts = fetchPosts();
+  }
+
+  Future<List<Post>> fetchPosts() async {
+    final response = await http.get(
+      Uri.parse(apiUrl),
+      headers: {
+        'Authorization': token,
+      },
+    );
+
+    if (response.statusCode == 200) {
+      final Map<String, dynamic> jsonData = json.decode(response.body);
+
+      if (jsonData.containsKey('data') && jsonData['data'] != null) {
+        List<dynamic> postsData = jsonData['data'];
+        return postsData.map((data) => Post.fromJson(data)).toList();
+      } else {
+        throw Exception('Failed to load posts: "data" field is missing or null');
+      }
+    } else {
+      throw Exception('Failed to load posts: ${response.statusCode}');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,15 +64,14 @@ class _HomePageState extends State<HomePage> {
             Center(
               child: Image.asset(
                 "assets/images/logo.png",
-                width: 200, // Adjust the width to a reasonable size
-                height: 200, // Adjust the height to a reasonable size
+                width: 200,
+                height: 200,
               ),
             ),
-
             const SizedBox(
               width: 20,
               child: Padding(
-                padding: EdgeInsets.only(left: 9.0), // Adjust the padding as needed
+                padding: EdgeInsets.only(left: 9.0),
                 child: Icon(Icons.notifications),
               ),
             ),
@@ -86,108 +89,139 @@ class _HomePageState extends State<HomePage> {
           Builder(
             builder: (context) => GestureDetector(
               onTap: () {
-                Scaffold.of(context).openEndDrawer(); // Opens the end drawer
+                Scaffold.of(context).openEndDrawer();
               },
               child: const Padding(
                 padding: EdgeInsets.only(right: 16.0),
                 child: CircleAvatar(
-                  backgroundImage: AssetImage("assets/images/play-button"),
+                  backgroundImage: AssetImage("assets/images/play-button.png"),
                 ),
               ),
             ),
           ),
         ],
       ),
-      drawer: const CustomNavigationDrawerl(), // Assign the drawer
-      endDrawer: const CustomNavigationDrawer(), // Assign the end drawer
+      drawer: const CustomNavigationDrawerl(),
+      endDrawer: const CustomNavigationDrawerl(),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            Row(
+        child: FutureBuilder<List<Post>>(
+          future: futurePosts,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(child: CircularProgressIndicator());
+            } else if (snapshot.hasError) {
+              return Center(child: Text('Error: ${snapshot.error}'));
+            } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+              return const Center(child: Text('No posts available'));
+            }
+
+            final posts = snapshot.data!;
+            return Column(
               children: [
-                const SizedBox(width: 10,),
-                const CircleAvatar(
-                    backgroundImage: AssetImage('assets/images/avatar1.png'),
-                  ),
-                const SizedBox(width: 17,),
-                SizedBox(
-                  width: screenWidth * 0.7, // Set the desired width
-                  height: 50,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black45,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.0), // Corner radius
-                      ),
-                      elevation: 4, // Shadow
-                    ).copyWith(
-                      textStyle: WidgetStateProperty.all(
-                        const TextStyle(
-                          fontSize: 17, // Text size
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
+                Row(
+                  children: [
+                    const SizedBox(width: 10),
+                    const CircleAvatar(
+                      backgroundImage: AssetImage('assets/images/avatar1.png'),
                     ),
-                    child: const Text("What's on your mind?"),
-                    onPressed: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) {
-                          return AlertDialog(
-                            title: const Text("Create Post"),
-                            content: const Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                TextField(
+                    const SizedBox(width: 17),
+                    SizedBox(
+                      width: screenWidth * 0.7,
+                      height: 50,
+                      child: ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          foregroundColor: Colors.black45,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15.0),
+                          ),
+                          elevation: 4,
+                        ),
+                        child: const Text("What's on your mind?"),
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (context) {
+                              return AlertDialog(
+                                title: const Text("Create Post"),
+                                content: const TextField(
                                   decoration: InputDecoration(
                                     hintText: "Write something...",
                                   ),
                                 ),
-                              ],
-                            ),
-                            actions: [
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.pop(context);
-                                },
-                                child: const Text("Cancel"),
-                              ),
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.pop(context);
-                                },
-                                child: const Text("Post"),
-                              ),
-                            ],
+                                actions: [
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: const Text("Cancel"),
+                                  ),
+                                  TextButton(
+                                    onPressed: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: const Text("Post"),
+                                  ),
+                                ],
+                              );
+                            },
                           );
                         },
-                      );
+                      ),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: ListView.builder(
+                    scrollDirection: Axis.vertical,
+                    itemCount: posts.length,
+                    itemBuilder: (context, index) {
+                      return PostWidget(post: posts[index]);
                     },
                   ),
                 ),
-              ]
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+class PostWidget extends StatelessWidget {
+  final Post post;
+
+  const PostWidget({super.key, required this.post});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.all(8.0),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(
+                  backgroundImage: NetworkImage(post.userAvatar),
+                ),
+                const SizedBox(width: 8.0),
+                Text(post.userName, style: const TextStyle(fontWeight: FontWeight.bold)),
+              ],
             ),
 
-            const SizedBox(height: 16),
-            Expanded(
-              child: ListView.builder(
-                itemCount: _posts.length,
-                itemBuilder: (context, index) {
-                  final post = _posts[index];
-                  return SamplePost(
-                    profileImage: post['profileImage']!.startsWith('http')
-                        ? NetworkImage(post['profileImage']!)
-                        : AssetImage(post['profileImage']!) as ImageProvider,
-                    username: post['username']!,
-                    postImage: post['postImage']!.startsWith('http')
-                        ? NetworkImage(post['postImage']!)
-                        : AssetImage(post['postImage']!) as ImageProvider,
-                    caption: post['caption']!,
-                  );
-                },
-              ),
+            const SizedBox(height: 10.0),
+            Text(post.postBody),
+            const SizedBox(height: 10.0),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextButton(onPressed: () {}, child: const Text('Like')),
+                TextButton(onPressed: () {}, child: const Text('Comment')),
+              ],
             ),
           ],
         ),
