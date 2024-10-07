@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:tinggit/components/uicomponents/like_button.dart';
 import 'dart:convert';
 import 'custom_navigation_drawer_l.dart';
 import 'post_model.dart'; // Import your post model
@@ -33,11 +34,20 @@ class _RootPageState extends State<RootPage> {
     );
 
     if (response.statusCode == 200) {
-      final Map<String, dynamic> jsonData = json.decode(response.body);
+      print(response.body); // Log the entire response
 
-      if (jsonData.containsKey('data') && jsonData['data'] != null) {
+      final Map<String, dynamic> jsonData = json.decode(response.body);
+      print('API Response: $jsonData'); // Log the whole response
+
+      if (jsonData['data'] != null) {
         List<dynamic> postsData = jsonData['data'];
-        return postsData.map((data) => Post.fromJson(data)).toList();
+
+        // Check if postsData is not null before mapping
+        if (postsData != null) {
+          return postsData.map((data) => Post.fromJson(data)).toList();
+        } else {
+          throw Exception('No posts found in data.');
+        }
       } else {
         throw Exception('Failed to load posts: "data" field is missing or null');
       }
@@ -45,6 +55,7 @@ class _RootPageState extends State<RootPage> {
       throw Exception('Failed to load posts: ${response.statusCode}');
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -189,10 +200,23 @@ class _RootPageState extends State<RootPage> {
     );
   }
 }
-class PostWidget extends StatelessWidget {
+class PostWidget extends StatefulWidget {
   final Post post;
 
   const PostWidget({super.key, required this.post});
+
+  @override
+  _PostWidgetState createState() => _PostWidgetState();
+}
+
+class _PostWidgetState extends State<PostWidget> {
+  bool isFavorited = false; // Track if the post is favorited
+
+  void toggleFavorite() {
+    setState(() {
+      isFavorited = !isFavorited; // Toggle the favorite state
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -206,21 +230,57 @@ class PostWidget extends StatelessWidget {
             Row(
               children: [
                 CircleAvatar(
-                  backgroundImage: NetworkImage(post.userAvatar),
+                  backgroundImage: NetworkImage(widget.post.userAvatar),
                 ),
                 const SizedBox(width: 8.0),
-                Text(post.userName, style: const TextStyle(fontWeight: FontWeight.bold)),
+                Text(
+                  widget.post.userName,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
               ],
             ),
-
             const SizedBox(height: 10.0),
-            Text(post.postBody),
+            Text(
+              widget.post.postBody ?? "No content available", // Handle null postBody
+              style: const TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 10.0),
+            // Check if the album exists and has images before displaying
+            if (widget.post.album != null && widget.post.album!.images.isNotEmpty)
+              for (var image in widget.post.album!.images)
+                Image.network(
+                  image.image,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  height: 250,
+                  errorBuilder: (context, error, stackTrace) {
+                    return const Icon(Icons.error); // Handle broken image URLs
+                  },
+                ),
             const SizedBox(height: 10.0),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                TextButton(onPressed: () {}, child: const Text('Like')),
-                TextButton(onPressed: () {}, child: const Text('Comment')),
+                Row(
+                  children: [
+                    IconButton(
+                      icon: Icon(
+                        Icons.favorite,
+                        color: isFavorited ? Colors.red : Colors.grey, // Change color based on state
+                      ),
+                      onPressed: toggleFavorite, // Call the toggle function
+                    ),
+                    // Display the reaction count next to the like icon
+                    Text(
+                      '${widget.post.reactionCount}', // Reaction count from the API data
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ],
+                ),
+                IconButton(
+                  icon: const Icon(Icons.comment),
+                  onPressed: () {},
+                ),
               ],
             ),
           ],
