@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
-import 'package:tinggit/components/uicomponents/like_button.dart';
 import 'dart:convert';
 import 'custom_navigation_drawer_l.dart';
 import 'post_model.dart'; // Import your post model
@@ -16,8 +15,8 @@ class RootPage extends StatefulWidget {
 class _RootPageState extends State<RootPage> {
   late Future<List<Post>> futurePosts;
 
-  final String apiUrl = 'https://gatewayapi.eela.tech/api/v1/posts?app=1234560';
-  final String token = 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzIiwianRpIjoiMTRjYzM5YTVkZDI2ZWUxMTQyMWE5M2JiNzg2MGE5YTEwMDFhMjliMDQ5YzViMzg0OTE4OTVlNGI5MjhiNTAxMzAyNjM0N2QyYTVjNDZlMTgiLCJpYXQiOjE3MTgxOTMwMTMuMDQzNzcyLCJuYmYiOjE3MTgxOTMwMTMuMDQzNzc1LCJleHAiOjE3NDk3MjkwMTMuMDQwNjg4LCJzdWIiOiIxMTUiLCJzY29wZXMiOltdfQ.JyuCOB2GLb3YfYlebhnMNxi92rqmE1s9o8LXeXq9Q_hkLX67m7yuWgFLufIuoLoh1n3SIv9MKlK6hGdlsUmRN3v2U-0o8UpheIaDHvvCGsoHcti5ct7U86gF7KBRuXlL9qWLs-N7dhsmjX_qj6I8hJhDcGoeGBa0vDCX8vILyvjWJTL-aS3cUQ37hMYz2K41FzdRDeB_l4FzeICFcsoGUfLl1BwkYD-jnhsuQ7sCxeR7cC83jZm3aUxT5ZQ8hHvV8vq0tFe60R-ieuKg1UvQJjqxnn2Kh-EkV5rGBEhgXVgnnmkK55U99a5b0dnPwd1ImsrXGHbft4_X81gQl-mnPT7zrgEAum4tNBvEFm1THERKfj2omikF8gi2-xFoQxnXjgxY3CwJS5zSMf0nu2cS7OQ3pclGZojshybfCDotugxlWqgksD5nNr56AruesvRnAsv2QEtC7OvhRLoZBp3F1rx4-Dum0lg5NnjdvyYiFbF-0M1_KVjiAwLAzVjVOO6HXs1NB5ipm3ev72hAAEEuNCW0uVROR-iTBj5Q4yFU6Eu5jCKbVur3BHeXkU-gWQfWkYQu89pIU9yrXkeI3BO5os4zxvG3OObmhf4et7lAqwE-eDgfzlKDkf1IBnOOzg7bpoHI_hBXCvhonlQLJKDQlGIb4DONwBqrwHVQ-RttkKc'; // Truncated for readability
+  final String apiUrl = 'https://gatewayapi.eela.tech/api/v1/posts?app=1234562';
+  final String token = 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5IiwianRpIjoiZjY5ZmNjY2Y0MzY3YmMxYzBjNzUxY2ZmNjM2OTI2MzQxNmZkN2RjMDI3M2I1MGY0MGZlMTU5YzE0MzAxNzUzNzA0MDBmNDEzOTg0NTUwMTEiLCJpYXQiOjE3MTQwNDA0NDUuNTE0NjQyLCJuYmYiOjE3MTQwNDA0NDUuNTE0NjQ1LCJleHAiOjE3NDU1NzY0NDUuNTA5MDg4LCJzdWIiOiIyMDQiLCJzY29wZXMiOltdfQ.FuLXdKfwaz99eLmU9k5GGPWNs2Ml4CkmeOU-zEAoqH-dGZE9PYbgIQOi0OegdUXV_H2rOoHT9MJv9Y860FP5Wam2dkhbTbx-K_J_th8I8y7Vk2boDezgde-wxhE3VUD90y7YHu7yLJUMpRlLJqqkSzwy-IP8RpXjPGFbHDzByJTKErvNuyQOfQg7YLmFyL6gTbM6IdNPJmnu6874dmHBKlhbyUAiK8XQ4ut78S1ddy4CvNAXi_X23mON6piBX54KZYEvCLSLediEWGWC0dwACVyVpcgAXTBBqjdg269-XvKreIKmTSshTrCNUAZtK93kK6DF4DRwbCC8O8UoyhkYYay58VM-iE4F5Ll7U_PnIhvD0XK-jRgu0N67Nadb_YV3h7IGGfd8X2C7qOlvoUwUNEqLnKPIesE-CKX3aM4J8Lz7T_eq_PzzJeNRrhzzvQXFQIymTuSWox_3VNShBo6APIrhzyy2bjqU0hBUyKQltthpLm5BAcpfxy_eXifrussf3oLvz_5i1J6QV_qL9dgRooMlxnTTzDjUO2qcj1a-ZUpekTMyN-IdV4LNV2Y-8PMAbFkAWbH6pfQmaEvHckppLBeYv-BRRWYRgLHMhSYgva9NEndSyQmdPtIe-g9OH3jFLEqHXjU1cowWhn9T3OpTAcqPCi6vyNNFyxo9cSJ8gpQ'; // Truncated
 
   @override
   void initState() {
@@ -43,19 +42,14 @@ class _RootPageState extends State<RootPage> {
         List<dynamic> postsData = jsonData['data'];
 
         // Check if postsData is not null before mapping
-        if (postsData != null) {
-          return postsData.map((data) => Post.fromJson(data)).toList();
-        } else {
-          throw Exception('No posts found in data.');
-        }
-      } else {
+        return postsData.map((data) => Post.fromJson(data)).toList();
+            } else {
         throw Exception('Failed to load posts: "data" field is missing or null');
       }
     } else {
       throw Exception('Failed to load posts: ${response.statusCode}');
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -200,6 +194,7 @@ class _RootPageState extends State<RootPage> {
     );
   }
 }
+
 class PostWidget extends StatefulWidget {
   final Post post;
 
@@ -210,12 +205,26 @@ class PostWidget extends StatefulWidget {
 }
 
 class _PostWidgetState extends State<PostWidget> {
-  bool isFavorited = false; // Track if the post is favorited
+  bool isFavorited = false;
+  int currentPage = 0;
+  late PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+  }
 
   void toggleFavorite() {
     setState(() {
-      isFavorited = !isFavorited; // Toggle the favorite state
+      isFavorited = !isFavorited;
     });
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 
   @override
@@ -227,6 +236,7 @@ class _PostWidgetState extends State<PostWidget> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // User Avatar and Name
             Row(
               children: [
                 CircleAvatar(
@@ -240,24 +250,63 @@ class _PostWidgetState extends State<PostWidget> {
               ],
             ),
             const SizedBox(height: 10.0),
+
+            // Post Body
             Text(
-              widget.post.postBody ?? "No content available", // Handle null postBody
+              widget.post.postBody ?? "No content available",
               style: const TextStyle(fontSize: 16),
             ),
             const SizedBox(height: 10.0),
-            // Check if the album exists and has images before displaying
+
+            // Display Images in a PageView
             if (widget.post.album != null && widget.post.album!.images.isNotEmpty)
-              for (var image in widget.post.album!.images)
-                Image.network(
-                  image.image,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: 250,
-                  errorBuilder: (context, error, stackTrace) {
-                    return const Icon(Icons.error); // Handle broken image URLs
-                  },
-                ),
+              Column(
+                children: [
+                  SizedBox(
+                    height: 250,
+                    child: PageView.builder(
+                      controller: _pageController,
+                      itemCount: widget.post.album!.images.length,
+                      onPageChanged: (index) {
+                        setState(() {
+                          currentPage = index;
+                        });
+                      },
+                      itemBuilder: (context, index) {
+                        final image = widget.post.album!.images[index];
+                        return Image.network(
+                          image.image,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const Icon(Icons.error); // Handle broken image URLs
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: 10.0),
+
+                  // Dots Indicator
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: List.generate(widget.post.album!.images.length, (dotIndex) {
+                      return AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        margin: const EdgeInsets.symmetric(horizontal: 4.0),
+                        width: dotIndex == currentPage ? 12 : 8,
+                        height: dotIndex == currentPage ? 12 : 8,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: dotIndex == currentPage ? Colors.black : Colors.grey,
+                        ),
+                      );
+                    }),
+                  ),
+                ],
+              ),
             const SizedBox(height: 10.0),
+
+            // Like and Comment Buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -266,26 +315,113 @@ class _PostWidgetState extends State<PostWidget> {
                     IconButton(
                       icon: Icon(
                         Icons.favorite,
-                        color: isFavorited ? Colors.red : Colors.grey, // Change color based on state
+                        color: isFavorited ? Colors.red : Colors.grey,
                       ),
-                      onPressed: toggleFavorite, // Call the toggle function
+                      onPressed: toggleFavorite,
                     ),
-                    // Display the reaction count next to the like icon
                     Text(
-                      '${widget.post.reactionCount}', // Reaction count from the API data
+                      '${widget.post.reactionCount}',
                       style: const TextStyle(fontSize: 16),
                     ),
                   ],
                 ),
                 IconButton(
-                  icon: const Icon(Icons.comment),
-                  onPressed: () {},
+                  icon: const Icon(Icons.comment, color: Colors.grey),
+                  onPressed: () {
+                    showModalBottomSheet(
+                      context: context,
+                      builder: (context) {
+                        return CommentsSection(postId: widget.post.id);
+                      },
+                    );
+                  },
                 ),
               ],
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+
+class CommentsSection extends StatelessWidget {
+  final int postId;
+
+  const CommentsSection({super.key, required this.postId});
+
+  Future<List<Comment>> fetchComments() async {
+    final response = await http.get(
+      Uri.parse('https://gatewayapi.eela.tech/api/v1/posts?app=1234562'),
+      headers: {
+        'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5IiwianRpIjoiZjY5ZmNjY2Y0MzY3YmMxYzBjNzUxY2ZmNjM2OTI2MzQxNmZkN2RjMDI3M2I1MGY0MGZlMTU5YzE0MzAxNzUzNzA0MDBmNDEzOTg0NTUwMTEiLCJpYXQiOjE3MTQwNDA0NDUuNTE0NjQyLCJuYmYiOjE3MTQwNDA0NDUuNTE0NjQ1LCJleHAiOjE3NDU1NzY0NDUuNTA5MDg4LCJzdWIiOiIyMDQiLCJzY29wZXMiOltdfQ.FuLXdKfwaz99eLmU9k5GGPWNs2Ml4CkmeOU-zEAoqH-dGZE9PYbgIQOi0OegdUXV_H2rOoHT9MJv9Y860FP5Wam2dkhbTbx-K_J_th8I8y7Vk2boDezgde-wxhE3VUD90y7YHu7yLJUMpRlLJqqkSzwy-IP8RpXjPGFbHDzByJTKErvNuyQOfQg7YLmFyL6gTbM6IdNPJmnu6874dmHBKlhbyUAiK8XQ4ut78S1ddy4CvNAXi_X23mON6piBX54KZYEvCLSLediEWGWC0dwACVyVpcgAXTBBqjdg269-XvKreIKmTSshTrCNUAZtK93kK6DF4DRwbCC8O8UoyhkYYay58VM-iE4F5Ll7U_PnIhvD0XK-jRgu0N67Nadb_YV3h7IGGfd8X2C7qOlvoUwUNEqLnKPIesE-CKX3aM4J8Lz7T_eq_PzzJeNRrhzzvQXFQIymTuSWox_3VNShBo6APIrhzyy2bjqU0hBUyKQltthpLm5BAcpfxy_eXifrussf3oLvz_5i1J6QV_qL9dgRooMlxnTTzDjUO2qcj1a-ZUpekTMyN-IdV4LNV2Y-8PMAbFkAWbH6pfQmaEvHckppLBeYv-BRRWYRgLHMhSYgva9NEndSyQmdPtIe-g9OH3jFLEqHXjU1cowWhn9T3OpTAcqPCi6vyNNFyxo9cSJ8gpQ', // Add your token here
+      },
+    );
+
+    if (response.statusCode == 200) {
+      // Print the response body for debugging
+      print('Response body: ${response.body}');
+
+      // Decode the response
+      final jsonData = json.decode(response.body);
+
+      // Check if 'data' key exists and is a List
+      if (jsonData['data'] != null && jsonData['data'] is List) {
+        // Find the post with the matching postId
+        final post = (jsonData['data'] as List).firstWhere(
+              (post) => post['id'] == postId,
+          orElse: () => null,
+        );
+
+        // If the post is found, map the comments
+        if (post != null && post['comments'] != null) {
+          // Filter comments related to the specific post
+          return (post['comments'] as List)
+              .map((data) => Comment.fromJson(data))
+              .toList();
+        } else {
+          throw Exception('No comments found for this post');
+        }
+      } else {
+        throw Exception('Unexpected response format: Missing data key');
+      }
+    } else {
+      // Print the error response for debugging
+      print('Error ${response.statusCode}: ${response.body}');
+      throw Exception('Failed to load comments');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<Comment>>(
+      future: fetchComments(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        } else if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+          return const Center(child: Text('No comments available'));
+        }
+
+        final comments = snapshot.data!;
+        return ListView.builder(
+          itemCount: comments.length,
+          itemBuilder: (context, index) {
+            final comment = comments[index];
+            return ListTile(
+              leading: CircleAvatar(
+                backgroundImage: NetworkImage(comment.userAvatar), // User's profile picture
+              ),
+              title: Text(comment.userName), // Display the username
+              subtitle: Text(comment.commentBody), // Display the comment body
+              trailing: const Icon(Icons.reply), // Optional reply icon
+            );
+          },
+        );
+      },
     );
   }
 }

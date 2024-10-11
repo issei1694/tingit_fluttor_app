@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.tinggit.app-mergeDebugResources-27:/values-night-v8/values-night-v8.xml",
+            "outputFile": "com.example.tinggit.app-mergeDebugResources-28:/values-night-v8/values-night-v8.xml",
             "map": [
                 {
                     "source": "D:\\THP Projects\\tinggit-flutter-application\\android\\app\\src\\main\\res\\values-night\\styles.xml",

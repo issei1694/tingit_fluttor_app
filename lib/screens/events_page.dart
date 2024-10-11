@@ -1,205 +1,87 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'custom_navigation_drawer_l.dart';
-import 'navigation_drawer.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
+import 'package:flutter_html/flutter_html.dart';
 
-class SamplePost extends StatelessWidget {
-  final ImageProvider profileImage;
-  final String username;
-  final ImageProvider postImage;
-  final String caption;
 
-  const SamplePost({
-    super.key,
-    required this.profileImage,
-    required this.username,
-    required this.postImage,
-    required this.caption,
-  });
+import 'package:tinggit/screens/post_model.dart';
+
+class EventPage extends StatefulWidget {
+  @override
+  _EventPageState createState() => _EventPageState();
+}
+
+class _EventPageState extends State<EventPage> {
+  List<Event> _events = [];
+  bool _isLoading = true;
 
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 8.0),
-      elevation: 5,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ListTile(
-            title: Text(username,
-            style: const TextStyle(
-              fontWeight: FontWeight.w400,
-            ),
-            ),
-            trailing: const Icon(Icons.more_horiz),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0),
-            child: Text(
-              caption,
-              style: const TextStyle(
-                fontSize: 14,
-                height: 1.1,
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          GestureDetector(
-            onDoubleTap: () {
-              // Handle like action
-            },
-            child: Center(
-              child: SizedBox(
-                width: 330,
-                height: 300,
-                child: Image(
-                  image: postImage,
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Row(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.thumb_up),
-                  onPressed: () {
-                  },
-                ),
-                const Text("Like"),
-                IconButton(
-                  icon: const Icon(Icons.comment),
-                  onPressed: () {
-                    // Handle comment action
-                  },
-                ),
-                const Text("Comment"),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
+  void initState() {
+    super.initState();
+    _fetchEvents();
   }
-}
 
-class EventsPage extends StatefulWidget {
-  const EventsPage({super.key});
+  Future<void> _fetchEvents() async {
+    final response = await http.get(
+      Uri.parse('https://gatewayapi.eela.tech/api/v1/events?app=1234562'),
+      headers: {
+        'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5IiwianRpIjoiZjY5ZmNjY2Y0MzY3YmMxYzBjNzUxY2ZmNjM2OTI2MzQxNmZkN2RjMDI3M2I1MGY0MGZlMTU5YzE0MzAxNzUzNzA0MDBmNDEzOTg0NTUwMTEiLCJpYXQiOjE3MTQwNDA0NDUuNTE0NjQyLCJuYmYiOjE3MTQwNDA0NDUuNTE0NjQ1LCJleHAiOjE3NDU1NzY0NDUuNTA5MDg4LCJzdWIiOiIyMDQiLCJzY29wZXMiOltdfQ.FuLXdKfwaz99eLmU9k5GGPWNs2Ml4CkmeOU-zEAoqH-dGZE9PYbgIQOi0OegdUXV_H2rOoHT9MJv9Y860FP5Wam2dkhbTbx-K_J_th8I8y7Vk2boDezgde-wxhE3VUD90y7YHu7yLJUMpRlLJqqkSzwy-IP8RpXjPGFbHDzByJTKErvNuyQOfQg7YLmFyL6gTbM6IdNPJmnu6874dmHBKlhbyUAiK8XQ4ut78S1ddy4CvNAXi_X23mON6piBX54KZYEvCLSLediEWGWC0dwACVyVpcgAXTBBqjdg269-XvKreIKmTSshTrCNUAZtK93kK6DF4DRwbCC8O8UoyhkYYay58VM-iE4F5Ll7U_PnIhvD0XK-jRgu0N67Nadb_YV3h7IGGfd8X2C7qOlvoUwUNEqLnKPIesE-CKX3aM4J8Lz7T_eq_PzzJeNRrhzzvQXFQIymTuSWox_3VNShBo6APIrhzyy2bjqU0hBUyKQltthpLm5BAcpfxy_eXifrussf3oLvz_5i1J6QV_qL9dgRooMlxnTTzDjUO2qcj1a-ZUpekTMyN-IdV4LNV2Y-8PMAbFkAWbH6pfQmaEvHckppLBeYv-BRRWYRgLHMhSYgva9NEndSyQmdPtIe-g9OH3jFLEqHXjU1cowWhn9T3OpTAcqPCi6vyNNFyxo9cSJ8gpQ  ', // Add your token here
+      },
+    );
 
-  @override
-  State<EventsPage> createState() => _EventsPageState();
-}
-
-class _EventsPageState extends State<EventsPage> {
-  // Static list of events
-  final List<Map<String, String>> _posts = [
-    {
-      'profileImage': 'assets/images/avatar1.png',
-      'username': 'Diwali Vogue 2023',
-      'postImage': 'assets/images/diwalipic1.jpg',
-      'caption': 'Celebrate the sparkle of Diwali with Vogue, where tradition meets contemporary elegance. Illuminate your festivities with our exclusive style guide',
-    },
-    {
-      'profileImage': 'assets/images/avatar2.png',
-      'username': 'Office Trip',
-      'postImage': 'assets/images/officetrip.png',
-      'caption': 'Trading the conference room for breathtaking views and team bonding. Our office trip turned into an unforgettable adventure. Here’s to great times and even greater colleagues!',
-    },
-  ];
+    if (response.statusCode == 200) {
+      List<dynamic> data = json.decode(response.body)['data'];
+      setState(() {
+        _events = data.map((eventJson) => Event.fromJson(eventJson)).toList();
+        _isLoading = false;
+      });
+    } else {
+      throw Exception('Failed to load events');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.white,
-    ));
-
-    final screenWidth = MediaQuery.of(context).size.width;
-
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white30,
-        automaticallyImplyLeading: false,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Center(
-              child: Image.asset(
-                "assets/images/logo.png",
-                width: 200,
-                height: 200,
-              ),
-            ),
-            const SizedBox(height: 40),
-          ],
-        ),
-        leading: Builder(
-          builder: (context) => IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () {
-              Scaffold.of(context).openDrawer();
-            },
-          ),
-        ),
-        actions: [
-          Builder(
-            builder: (context) => GestureDetector(
-              onTap: () {
-                Scaffold.of(context).openEndDrawer(); // Opens the end drawer
-              },
-              child: const Padding(
-                padding: EdgeInsets.only(right: 16.0),
-                child: CircleAvatar(
-                  backgroundImage: AssetImage("assets/images/avatar1.png"),
-                ),
-              ),
-            ),
-          ),
-        ],
+        title: Text('Events'),
       ),
-      drawer: const CustomNavigationDrawerl(), // Assign the drawer
-      endDrawer: const CustomNavigationDrawer(), // Assign the end drawer
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            const SizedBox(height: 12,),
-            const Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
-                child: Text(
-                  "Events",
-                  style: TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.w400,
-                    color: Colors.black,
+      body: _isLoading
+          ? Center(child: CircularProgressIndicator())
+          : ListView.builder(
+        itemCount: _events.length,
+        itemBuilder: (context, index) {
+          final event = _events[index];
+          return Card(
+            margin: EdgeInsets.all(10),
+            child: Padding(
+              padding: const EdgeInsets.all(10.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    event.title,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
+                  SizedBox(height: 5),
+                  Text(event.eventName),
+                  SizedBox(height: 5),
+                  Text('Date: ${event.startDate} - ${event.endDate}'),
+                  SizedBox(height: 5),
+                  Text('Time: ${event.startTime} - ${event.endTime}'),
+                  SizedBox(height: 5),
+                  Html(data: event.description), // Display HTML description
+                  if (event.eventImage != null)
+                    Image.network(event.eventImage!),
+                  SizedBox(height: 5),
+                ],
               ),
             ),
-            const SizedBox(height: 6),
-            Expanded(
-              child: ListView.builder(
-                itemCount: _posts.length,
-                itemBuilder: (context, index) {
-                  final post = _posts[index];
-                  return SamplePost(
-                    profileImage: post['profileImage']!.startsWith('http')
-                        ? NetworkImage(post['profileImage']!)
-                        : AssetImage(post['profileImage']!) as ImageProvider,
-                    username: post['username']!,
-                    postImage: post['postImage']!.startsWith('http')
-                        ? NetworkImage(post['postImage']!)
-                        : AssetImage(post['postImage']!) as ImageProvider,
-                    caption: post['caption']!,
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

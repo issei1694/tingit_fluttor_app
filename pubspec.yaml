@@ -15,6 +15,8 @@ dependencies:
   logging: ^1.0.2  # Ensure this version matches the latest version compatible with your project
   flutter_svg: ^2.0.7
   http: ^1.2.2
+  flutter_html: ^3.0.0-beta.2 # Ensure this is only listed once
+  url_launcher: ^6.0.9
   shared_preferences: ^2.0.15
   collection: ^1.18.0
   http_parser: ^4.0.2  # Downgrade to a compatible version if needed

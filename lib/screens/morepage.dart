@@ -1,12 +1,17 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http; // Import the HTTP package
+import 'package:tinggit/screens/Important_Links.dart';
+
+import 'package:tinggit/screens/Internal_job_page.dart';
+import 'package:tinggit/screens/SupervisorCard.dart';
 import 'package:tinggit/screens/birth_announcements.dart';
 import 'package:tinggit/screens/jobreffrals.dart';
+
 import 'custom_navigation_drawer_l.dart';
 import '../models/model.dart' as custom_model;
 import 'navigation_drawer.dart';
-import 'package:http/http.dart' as http;// Import the NavigationDrawer
 
 class SamplePost extends StatelessWidget {
   final ImageProvider profileImage;
@@ -14,11 +19,12 @@ class SamplePost extends StatelessWidget {
   final ImageProvider postImage;
   final String caption;
 
+  // Item lists for grid sections
   final List<String> items1 = [
     'Job Referral',
     'Find Associates',
     'Organization Tree',
-    'Support Directory',
+    'Contact Directory',
     'Internal Jobs',
     'Important Links',
   ];
@@ -42,11 +48,12 @@ class SamplePost extends StatelessWidget {
     'Work Anniversary',
   ];
 
+  // Corresponding icons for the items
   final List<IconData> icons1 = [
     Icons.work,
     Icons.group,
     Icons.work,
-    Icons.support,
+    Icons.quick_contacts_dialer,
     Icons.link,
     Icons.info,
   ];
@@ -71,65 +78,92 @@ class SamplePost extends StatelessWidget {
   ];
 
   SamplePost({
-    super.key,
+    Key? key,
     required this.profileImage,
     required this.username,
     required this.postImage,
     required this.caption,
-  });
+  }) : super(key: key);
 
+  // Function to build a grid of items with icons
   Widget buildGrid(List<String> items, List<IconData> icons) {
     return Padding(
-      padding: const EdgeInsets.all(16.0), // Padding around the GridView
+      padding: const EdgeInsets.all(16.0),
       child: Container(
-        color: Colors.grey[200], // Color of the main container
-        padding: const EdgeInsets.all(8.0), // Padding inside the main container
+        color: Colors.grey[200],
+        padding: const EdgeInsets.all(8.0),
         child: GridView.builder(
-          shrinkWrap: true, // Use this to avoid unbounded height error
-          physics: const NeverScrollableScrollPhysics(), // To disable GridView scrolling
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2, // Number of columns
-            crossAxisSpacing: 16.0, // Space between columns
-            mainAxisSpacing: 16.0, // Space between rows
-            childAspectRatio: 1.0, // Aspect ratio to control box size
+            crossAxisCount: 2,
+            crossAxisSpacing: 16.0,
+            mainAxisSpacing: 16.0,
+            childAspectRatio: 1.0,
           ),
-          itemCount: items.length, // Number of squares
+          itemCount: items.length,
           itemBuilder: (context, index) {
             return GestureDetector(
               onTap: () {
-                // Handle navigation based on item
-                if (items[index] == 'Job Referral') {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const JobReferral(),
-                    ),
-                  );
-                }
-                if (items[index] == 'Birth Announcements') {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const BirthAnnouncements(),
-                    ),
-                  );
+                // Navigate based on item tapped
+                switch (items[index]) {
+                  case 'Job Referral':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const JobReferral(),
+                      ),
+                    );
+                    break;
+                  case 'Birth Announcements':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const BirthAnnouncementsPage(),
+                      ),
+                    );
+                    break;
+                  case 'Internal Jobs':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>  JobPage(),
+                      ),
+                    );
+                    break;
+                  case 'Contact Directory':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => SupervisorCardPage(),
+                      ),
+                    );
+                    break;
+                  case 'Important Links':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => ImportantLinksPage(),
+                      ),
+                    );
+                    break;
                 }
               },
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(12.0), // Rounded corners
+                  borderRadius: BorderRadius.circular(12.0),
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withOpacity(0.2),
                       spreadRadius: 3,
                       blurRadius: 5,
-                      offset: const Offset(0, 5), // Shadow position
+                      offset: const Offset(0, 5),
                     ),
                   ],
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(8.0), // Padding inside each grid item
+                  padding: const EdgeInsets.all(8.0),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -140,7 +174,7 @@ class SamplePost extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        items[index], // Display the item
+                        items[index],
                         style: const TextStyle(color: Colors.black),
                         textAlign: TextAlign.center,
                       ),
@@ -177,6 +211,7 @@ class SamplePost extends StatelessWidget {
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         buildGrid(items3, icons3),
+        const SizedBox(height: 20),
         const Text(
           'Celebrations',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
@@ -188,7 +223,7 @@ class SamplePost extends StatelessWidget {
 }
 
 class Morepage extends StatefulWidget {
-  const Morepage({super.key});
+  const Morepage({Key? key}) : super(key: key);
 
   @override
   State<Morepage> createState() => _MorepageState();
@@ -199,11 +234,10 @@ class _MorepageState extends State<Morepage> {
   bool isLoading = true;
 
   @override
-  void initState(){
+  void initState() {
     super.initState();
     fetchData();
   }
-  // final TextEditingController _searchController = TextEditingController();
 
   final List<Map<String, String>> _posts = [
     {
@@ -221,8 +255,6 @@ class _MorepageState extends State<Morepage> {
       statusBarColor: Colors.white,
     ));
 
-    final screenWidth = MediaQuery.of(context).size.width;
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white30,
@@ -233,8 +265,8 @@ class _MorepageState extends State<Morepage> {
             Center(
               child: Image.asset(
                 "assets/images/logo.png",
-                width: 200, // Adjust the width to a reasonable size
-                height: 200, // Adjust the height to a reasonable size
+                width: 200,
+                height: 200,
               ),
             ),
             const SizedBox(height: 40,)
@@ -264,8 +296,8 @@ class _MorepageState extends State<Morepage> {
           ),
         ],
       ),
-      drawer: const CustomNavigationDrawerl(), // Assign the drawer
-      endDrawer: const CustomNavigationDrawer(), // Assign the end drawer
+      drawer: const CustomNavigationDrawerl(),
+      endDrawer: const CustomNavigationDrawer(),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
@@ -275,7 +307,7 @@ class _MorepageState extends State<Morepage> {
             const Align(
               alignment: Alignment.centerLeft,
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
+                padding: EdgeInsets.symmetric(horizontal: 10.0),
                 child: Text(
                   "More",
                   style: TextStyle(
@@ -286,7 +318,6 @@ class _MorepageState extends State<Morepage> {
                 ),
               ),
             ),
-
             const SizedBox(height: 16),
             Expanded(
               child: ListView.builder(
@@ -311,37 +342,33 @@ class _MorepageState extends State<Morepage> {
       ),
     );
   }
+
   Future<void> fetchData() async {
-    final url = Uri.parse('https://gatewayapi.eela.tech/api/v1/posts?userId=43&app=1234560'); // Replace with your API URL
+    final url = Uri.parse('https://gatewayapi.eela.tech/api/v1/posts?userId=43&app=1234560');
 
     // Set up the headers including the Bearer token
     final headers = {
-      'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzIiwianRpIjoiNDlhY2ZmMmE2YmVmOWVlZTIwMjQ0NDdjMTg5ZWE0N2U3ZGU5YmYwODhlZGFkNDg0MTZjMGNjMTQzNzlhYzAxYzIzZDUzNzJhYWZkY2ZiZTEiLCJpYXQiOjE3MjIyMzA2OTAuOTkxMTcxLCJuYmYiOjE3MjIyMzA2OTAuOTkxMTc0LCJleHAiOjE3NTM3NjY2OTAuOTg3MzI5LCJzdWIiOiI0MyIsInNjb3BlcyI6W119.V3M0g8BFiXLK1sOlzZU8Nw0UNkPfL8qa1SIyNbYZ41oW_0L1TArElX6d1ho4LO_rX7V_SXyxFu4MK5fbIfFwI3lBZOltLvizz-8Y_5l8cNbxYLZdAVn0N6uWnVI9Z4lDJnTCfTDrKqbUStRCNAuxR14h5ggqGPWTVlUo0mrvnA8XzwyMmmHrE9DQmxEBgBbjgh55YpOstINGMk9AbYUSXZ-sqvHwqpQQaLLbzJLoAvuUp9sSKZXUa2Xzru3GlDVYAUOS4GvRg46ED36ZC1ZYmCrb3T58WqWIC3VMpnXbj6eWSDD3ksIh2ouu7eO_KuAcUWoynKwD0pNpxN4eTwSCGDn3H8O0KA8Zs_JReuQiTy2sAqanVsSeB9q5gVqGIBvq14-RN3zSWpxo13CGxx2D0TB980l75FOJuDMvNhwj12ljTGgCMlinzbaMoC_YPBfO1bEe0WUWZwYE7L_n0sxjYYjlKM3bXjaUD-EciUxiO7AnCIJaQLSm1xQ93KYBC0Fo_I60cWaxQ4VkXrydndrffjK36k6u4HVBslBH7rHFiu5c6k4ISOHjM7jX0N7StiYqZTrMBgip9tWQVpVx0UdBmttf3i5kXtPr2DtM-0BTt_nqapRMYKgeD8Q-ls8JgZTLzbB74d-lWiWX3fASZ78uAFa_cwF8WXjOF5nbktF0R_c',  // Replace with your Bearer token
-      'Content-Type': 'application/json',           // Adjust the Content-Type if necessary
+      'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5IiwianRpIjoiZjY5ZmNjY2Y0MzY3YmMxYzBjNzUxY2ZmNjM2OTI2MzQxNmZkN2RjMDI3M2I1MGY0MGZlMTU5YzE0MzAxNzUzNzA0MDBmNDEzOTg0NTUwMTEiLCJpYXQiOjE3MTQwNDA0NDUuNTE0NjQyLCJuYmYiOjE3MTQwNDA0NDUuNTE0NjQ1LCJleHAiOjE3NDU1NzY0NDUuNTA5MDg4LCJzdWIiOiIyMDQiLCJzY29wZXMiOltdfQ.FuLXdKfwaz99eLmU9k5GGPWNs2Ml4CkmeOU-zEAoqH-dGZE9PYbgIQOi0OegdUXV_H2rOoHT9MJv9Y860FP5Wam2dkhbTbx-K_J_th8I8y7Vk2boDezgde-wxhE3VUD90y7YHu7yLJUMpRlLJqqkSzwy-IP8RpXjPGFbHDzByJTKErvNuyQOfQg7YLmFyL6gTbM6IdNPJmnu6874dmHBKlhbyUAiK8XQ4ut78S1ddy4CvNAXi_X23mON6piBX54KZYEvCLSLediEWGWC0dwACVyVpcgAXTBBqjdg269-XvKreIKmTSshTrCNUAZtK93kK6DF4DRwbCC8O8UoyhkYYay58VM-iE4F5Ll7U_PnIhvD0XK-jRgu0N67Nadb_YV3h7IGGfd8X2C7qOlvoUwUNEqLnKPIesE-CKX3aM4J8Lz7T_eq_PzzJeNRrhzzvQXFQIymTuSWox_3VNShBo6APIrhzyy2bjqU0hBUyKQltthpLm5BAcpfxy_eXifrussf3oLvz_5i1J6QV_qL9dgRooMlxnTTzDjUO2qcj1a-ZUpekTMyN-IdV4LNV2Y-8PMAbFkAWbH6pfQmaEvHckppLBeYv-BRRWYRgLHMhSYgva9NEndSyQmdPtIe-g9OH3jFLEqHXjU1cowWhn9T3OpTAcqPCi6vyNNFyxo9cSJ8gpQ',  // Replace with your Bearer token
+      'Content-Type': 'application/json',
     };
 
-    // Set up query parameters if needed
-    final params = {
-      'app': '1234560',  // Replace with your query parameters
-    };
+    try {
+      final response = await http.get(url, headers: headers);
 
-    // Make the GET request
-    final response = await http.get(url.replace(queryParameters: params), headers: headers);
-
-    // Check for a successful response
-    if (response.statusCode == 200) {
-      // Parse the response body
-      final List<dynamic> data = jsonDecode(response.body);
-      setState(() {
-        samplePosts = data.map((json) => custom_model.SamplePosts.fromJson(json)).toList();
-        isLoading = false;
-      });
-    } else {
-      // Handle error
-      setState(() {
-        isLoading = false;
-      });
-      print('Failed to load data: ${response.statusCode}');
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        // Process the data and add it to samplePosts list
+        setState(() {
+          isLoading = false;
+          // samplePosts = data.map<custom_model.SamplePosts>((item) => custom_model.SamplePosts.fromJson(item)).toList();
+        });
+      } else {
+        // Handle error response
+        print('Failed to load posts: ${response.statusCode}');
+      }
+    } catch (e) {
+      // Handle exceptions
+      print('Error fetching posts: $e');
     }
   }
 }

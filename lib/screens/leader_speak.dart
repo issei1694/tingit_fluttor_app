@@ -1,280 +1,232 @@
+// leader_speaker_page.dart
+
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'custom_navigation_drawer_l.dart';
-import '../models/model.dart' as custom_model;
-import 'navigation_drawer.dart';
-import 'package:http/http.dart' as http;// Import the NavigationDrawer
+import 'package:http/http.dart' as http;
 
-class SamplePost extends StatelessWidget {
-  final ImageProvider profileImage;
-  final String username;
-  final ImageProvider postImage;
-  final String caption;
-
-  const SamplePost({
-    super.key,
-    required this.profileImage,
-    required this.username,
-    required this.postImage,
-    required this.caption,
-  });
-
+class LeaderSpeakerPage extends StatefulWidget {
+  const LeaderSpeakerPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 8.0),
-      elevation: 5,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ListTile(
-            leading: CircleAvatar(
-              backgroundImage: profileImage,
-            ),
-            title: Text(username),
-            trailing: const Icon(Icons.more_horiz),
-          ),
-          const SizedBox(height: 10,),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 14.0),
-            child: Text(
-              "Some Heading...",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-          ),
-          const SizedBox(height: 5,),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14.0),
-            child: Text(
-              caption,
-              style: const TextStyle(
-                fontSize: 14,
-                height: 1.1,
-              ),
-            ),
-          ),
-          const SizedBox(height: 20,),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Row(
-              children: [
-                const SizedBox(height: 40,),
-                IconButton(
-                  icon: const Icon(Icons.thumb_up),
-                  onPressed: () {
-                    // Handle like action
-                  },
-                ),
-                const Text("Like"),
-                IconButton(
-                  icon: const Icon(Icons.comment),
-                  onPressed: () {
-                    // Handle comment action
-                  },
-                ),
-                const Text("Comment"),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  _LeaderSpeakerPageState createState() => _LeaderSpeakerPageState();
 }
 
-class LeaderSpeak extends StatefulWidget {
-  const LeaderSpeak({super.key});
-
-  @override
-  State<LeaderSpeak> createState() => _LeaderSpeakState();
-}
-
-class _LeaderSpeakState extends State<LeaderSpeak> {
-  List<custom_model.SamplePosts> samplePosts = [];
+class _LeaderSpeakerPageState extends State<LeaderSpeakerPage> {
+  List<dynamic> leaders = [];
   bool isLoading = true;
 
+  // Track whether to show more reactions and comments
+  List<bool> showMoreReactions = [];
+  List<bool> showMoreComments = [];
+
   @override
-  void initState(){
+  void initState() {
     super.initState();
-    fetchData();
+    fetchLeaders();
   }
-  // final TextEditingController _searchController = TextEditingController();
 
-  final List<Map<String, String>> _posts = [
-    {
-      'profileImage': 'assets/images/avatar1.png',
-      'username': 'Vikram Thakur',
-      'postImage': 'assets/images/post1.webp',
-      'caption': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'heading': 'Heading 1',
-    },
-    {
-      'profileImage': 'assets/images/avatar2.png',
-      'username': 'Satyam Sahu',
-      'postImage': 'assets/images/post2.webp',
-      'caption': 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat ',
-      'heading': 'Heading 2',
-    },
-    {
-      'profileImage': 'assets/images/avatar1.png',
-      'username': 'Himanshu Sharma',
-      'postImage': 'assets/images/post1.webp',
-      'caption': 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-      'heading': 'Heading 3',
-    },
-    // Add more post data here
-  ];
+  Future<void> fetchLeaders() async {
+    try {
+      final response = await http.get(
+        Uri.parse('https://gatewayapi.eela.tech/api/v1/leader-speak?app=1234562'),
+        headers: {
+          'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI5IiwianRpIjoiZjY5ZmNjY2Y0MzY3YmMxYzBjNzUxY2ZmNjM2OTI2MzQxNmZkN2RjMDI3M2I1MGY0MGZlMTU5YzE0MzAxNzUzNzA0MDBmNDEzOTg0NTUwMTEiLCJpYXQiOjE3MTQwNDA0NDUuNTE0NjQyLCJuYmYiOjE3MTQwNDA0NDUuNTE0NjQ1LCJleHAiOjE3NDU1NzY0NDUuNTA5MDg4LCJzdWIiOiIyMDQiLCJzY29wZXMiOltdfQ.FuLXdKfwaz99eLmU9k5GGPWNs2Ml4CkmeOU-zEAoqH-dGZE9PYbgIQOi0OegdUXV_H2rOoHT9MJv9Y860FP5Wam2dkhbTbx-K_J_th8I8y7Vk2boDezgde-wxhE3VUD90y7YHu7yLJUMpRlLJqqkSzwy-IP8RpXjPGFbHDzByJTKErvNuyQOfQg7YLmFyL6gTbM6IdNPJmnu6874dmHBKlhbyUAiK8XQ4ut78S1ddy4CvNAXi_X23mON6piBX54KZYEvCLSLediEWGWC0dwACVyVpcgAXTBBqjdg269-XvKreIKmTSshTrCNUAZtK93kK6DF4DRwbCC8O8UoyhkYYay58VM-iE4F5Ll7U_PnIhvD0XK-jRgu0N67Nadb_YV3h7IGGfd8X2C7qOlvoUwUNEqLnKPIesE-CKX3aM4J8Lz7T_eq_PzzJeNRrhzzvQXFQIymTuSWox_3VNShBo6APIrhzyy2bjqU0hBUyKQltthpLm5BAcpfxy_eXifrussf3oLvz_5i1J6QV_qL9dgRooMlxnTTzDjUO2qcj1a-ZUpekTMyN-IdV4LNV2Y-8PMAbFkAWbH6pfQmaEvHckppLBeYv-BRRWYRgLHMhSYgva9NEndSyQmdPtIe-g9OH3jFLEqHXjU1cowWhn9T3OpTAcqPCi6vyNNFyxo9cSJ8gpQ', // Add your token here
+        },
+      );
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //     SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-  //       statusBarColor: Colors.white,
-  //       statusBarIconBrightness: Brightness.light,
-  //     ));
-  //   });
-  // }
+      if (response.statusCode == 200) {
+        setState(() {
+          leaders = json.decode(response.body)['data'];
+          isLoading = false;
 
-  // @override
-  // void dispose() {
-  //   _searchController.dispose();
-  //   super.dispose();
-  // }
-
-  @override
-  Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.white,
-    ));
-
-    final screenWidth = MediaQuery.of(context).size.width;
-
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white30,
-        automaticallyImplyLeading: false,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Center(
-              child: Image.asset(
-                "assets/images/logo.png",
-                width: 200, // Adjust the width to a reasonable size
-                height: 200, // Adjust the height to a reasonable size
-              ),
-            ),
-            const SizedBox(height: 40,)
-          ],
-        ),
-        leading: Builder(
-          builder: (context) => IconButton(
-            icon: const Icon(Icons.menu),
-            onPressed: () {
-              Scaffold.of(context).openDrawer();
-            },
-          ),
-        ),
-        actions: [
-          Builder(
-            builder: (context) => GestureDetector(
-              onTap: () {
-                Scaffold.of(context).openEndDrawer(); // Opens the end drawer
-              },
-              child: const Padding(
-                padding: EdgeInsets.only(right: 16.0),
-                child: CircleAvatar(
-                  backgroundImage: AssetImage("assets/images/avatar1.png"),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-      drawer: const CustomNavigationDrawerl(), // Assign the drawer
-      endDrawer: const CustomNavigationDrawer(), // Assign the end drawer
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            const SizedBox(height: 20,),
-            const Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10.0), // Adjust padding as needed
-                child: Text(
-                  "Leader Speak",
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w400,
-                    color: Colors.black,
-                  ),
-                ),
-              ),
-            ),
-
-            const SizedBox(height: 16),
-            Expanded(
-              child: ListView.builder(
-                itemCount: _posts.length,
-                itemBuilder: (context, index) {
-                  final post = _posts[index];
-                  return SamplePost(
-                    profileImage: post['profileImage']!.startsWith('http')
-                        ? NetworkImage(post['profileImage']!)
-                        : AssetImage(post['profileImage']!) as ImageProvider,
-                    username: post['username']!,
-                    postImage: post['postImage']!.startsWith('http')
-                        ? NetworkImage(post['postImage']!)
-                        : AssetImage(post['postImage']!) as ImageProvider,
-                    caption: post['caption']!,
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-  Future<void> fetchData() async {
-    final url = Uri.parse('https://gatewayapi.eela.tech/api/v1/posts?userId=43&app=1234560'); // Replace with your API URL
-
-    // Set up the headers including the Bearer token
-    final headers = {
-      'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzIiwianRpIjoiNDlhY2ZmMmE2YmVmOWVlZTIwMjQ0NDdjMTg5ZWE0N2U3ZGU5YmYwODhlZGFkNDg0MTZjMGNjMTQzNzlhYzAxYzIzZDUzNzJhYWZkY2ZiZTEiLCJpYXQiOjE3MjIyMzA2OTAuOTkxMTcxLCJuYmYiOjE3MjIyMzA2OTAuOTkxMTc0LCJleHAiOjE3NTM3NjY2OTAuOTg3MzI5LCJzdWIiOiI0MyIsInNjb3BlcyI6W119.V3M0g8BFiXLK1sOlzZU8Nw0UNkPfL8qa1SIyNbYZ41oW_0L1TArElX6d1ho4LO_rX7V_SXyxFu4MK5fbIfFwI3lBZOltLvizz-8Y_5l8cNbxYLZdAVn0N6uWnVI9Z4lDJnTCfTDrKqbUStRCNAuxR14h5ggqGPWTVlUo0mrvnA8XzwyMmmHrE9DQmxEBgBbjgh55YpOstINGMk9AbYUSXZ-sqvHwqpQQaLLbzJLoAvuUp9sSKZXUa2Xzru3GlDVYAUOS4GvRg46ED36ZC1ZYmCrb3T58WqWIC3VMpnXbj6eWSDD3ksIh2ouu7eO_KuAcUWoynKwD0pNpxN4eTwSCGDn3H8O0KA8Zs_JReuQiTy2sAqanVsSeB9q5gVqGIBvq14-RN3zSWpxo13CGxx2D0TB980l75FOJuDMvNhwj12ljTGgCMlinzbaMoC_YPBfO1bEe0WUWZwYE7L_n0sxjYYjlKM3bXjaUD-EciUxiO7AnCIJaQLSm1xQ93KYBC0Fo_I60cWaxQ4VkXrydndrffjK36k6u4HVBslBH7rHFiu5c6k4ISOHjM7jX0N7StiYqZTrMBgip9tWQVpVx0UdBmttf3i5kXtPr2DtM-0BTt_nqapRMYKgeD8Q-ls8JgZTLzbB74d-lWiWX3fASZ78uAFa_cwF8WXjOF5nbktF0R_c',  // Replace with your Bearer token
-      'Content-Type': 'application/json',           // Adjust the Content-Type if necessary
-    };
-
-    // Set up query parameters if needed
-    final params = {
-      'app': '1234560',  // Replace with your query parameters
-    };
-
-    // Make the GET request
-    final response = await http.get(url.replace(queryParameters: params), headers: headers);
-
-    // Check for a successful response
-    if (response.statusCode == 200) {
-      // Parse the response body
-      final List<dynamic> data = jsonDecode(response.body);
-      setState(() {
-        samplePosts = data.map((json) => custom_model.SamplePosts.fromJson(json)).toList();
-        isLoading = false;
-      });
-    } else {
-      // Handle error
+          // Initialize the visibility state for reactions and comments
+          showMoreReactions = List.generate(leaders.length, (_) => false);
+          showMoreComments = List.generate(leaders.length, (_) => false);
+        });
+      } else {
+        // Handle error
+        setState(() {
+          isLoading = false;
+        });
+        print('Error: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Exception: $e');
       setState(() {
         isLoading = false;
       });
-      print('Failed to load data: ${response.statusCode}');
     }
   }
 
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Leader Speakers'),
+      ),
+      body: isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView.builder(
+        itemCount: leaders.length,
+        itemBuilder: (context, index) {
+          final leader = leaders[index];
+          return Card(
+            margin: const EdgeInsets.all(8.0),
+            child: Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildLeaderImage(leader['leaderImage']),
+                  const SizedBox(height: 8.0),
+                  _buildLeaderDetails(leader),
+                  _buildReactions(leader['reaction'], index),
+                  _buildComments(leader['comment'], index),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildLeaderImage(String? imageUrl) {
+    return imageUrl != null && imageUrl.isNotEmpty
+        ? Image.network(
+      imageUrl,
+      height: 150,
+      fit: BoxFit.cover,
+    )
+        : Container(
+      height: 150,
+      color: Colors.grey[300],
+      child: const Center(child: Text('No Image Available')),
+    );
+  }
+
+  Widget _buildLeaderDetails(dynamic leader) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          leader['name'] ?? 'Unnamed Leader',
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+        ),
+        Text(
+          leader['designation'] ?? 'Unknown Designation',
+          style: const TextStyle(fontSize: 14, color: Colors.grey),
+        ),
+        Text(
+          'Created at: ${leader['created_at']}',
+          style: const TextStyle(fontSize: 12, color: Colors.grey),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildReactions(List<dynamic> reactions, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8.0),
+        Text(
+          'Reactions: ${reactions.length}',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        // Show reactions only if there is more than 1
+        if (reactions.length > 1 && !showMoreReactions[index]) ...[
+          const Text('Showing 1 reaction...'),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                showMoreReactions[index] = true;
+              });
+            },
+            child: const Text('Show more...'),
+          ),
+        ],
+        // Show all reactions if expanded
+        if (showMoreReactions[index] || reactions.length <= 1) ...[
+          ...reactions.map((reaction) {
+            return Row(
+              children: [
+                Image.network(
+                  reaction['reactionImage'] ?? '',
+                  width: 24,
+                  height: 24,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      width: 24,
+                      height: 24,
+                      color: Colors.grey,
+                      child: const Center(child: Text('X')),
+                    );
+                  },
+                ),
+                const SizedBox(width: 4),
+                Text('${reaction['userName']} ${reaction['lastName']}'),
+              ],
+            );
+          }),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildComments(List<dynamic> comments, int index) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 8.0),
+        Text(
+          'Comments: ${comments.length}',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        // Show comments only if there is more than 1
+        if (comments.length > 1 && !showMoreComments[index]) ...[
+          const Text('Showing 1 comment...'),
+          TextButton(
+            onPressed: () {
+              setState(() {
+                showMoreComments[index] = true;
+              });
+            },
+            child: const Text('Show more...'),
+          ),
+        ],
+        // Show all comments if expanded
+        if (showMoreComments[index] || comments.length <= 1) ...[
+          ...comments.map((comment) {
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CircleAvatar(
+                  backgroundImage: NetworkImage(comment['userAvatar'] ?? ''),
+                  radius: 15,
+                  onBackgroundImageError: (error, stackTrace) {
+                    // Handle error without returning a widget
+                  },
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('${comment['userName']} ${comment['lastName']}'),
+                      Text(comment['commentBody'] ?? ''),
+                      Text(
+                        'Posted on: ${comment['created_at']}',
+                        style: const TextStyle(fontSize: 10, color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            );
+          }),
+        ],
+      ],
+    );
+  }
 }
