@@ -2,10 +2,14 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http; // Import the HTTP package
+import 'package:tinggit/screens/Accolades.dart';
+import 'package:tinggit/screens/Awards.dart';
 import 'package:tinggit/screens/Important_Links.dart';
 
 import 'package:tinggit/screens/Internal_job_page.dart';
+import 'package:tinggit/screens/Promotions.dart';
 import 'package:tinggit/screens/SupervisorCard.dart';
+import 'package:tinggit/screens/WorkAnnouncement.dart';
 import 'package:tinggit/screens/birth_announcements.dart';
 import 'package:tinggit/screens/jobreffrals.dart';
 
@@ -144,6 +148,38 @@ class SamplePost extends StatelessWidget {
                       context,
                       MaterialPageRoute(
                         builder: (context) => ImportantLinksPage(),
+                      ),
+                    );
+                    break;
+                  case 'Awards':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Awards(),
+                      ),
+                    );
+                    break;
+                  case 'Promotions':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Promotions(),
+                      ),
+                    );
+                    break;
+                  case 'Accolades':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Accolades (),
+                      ),
+                    );
+                    break;
+                  case 'Announcements':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Workannouncement(),
                       ),
                     );
                     break;
