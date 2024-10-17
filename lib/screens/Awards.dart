@@ -152,7 +152,7 @@ class _AwardsState extends State<Awards> {
                     icon: Icon(
                       Icons.favorite,
                       color: isFavorited ? Colors.red : Colors.grey,
-                    ),
+                       ),
                     onPressed: () {
                       setState(() {
                         isFavorited = !isFavorited; // Toggle favorite state

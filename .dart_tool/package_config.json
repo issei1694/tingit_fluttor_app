@@ -9,9 +9,9 @@
     },
     {
       "name": "args",
-      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/args-2.5.0",
+      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/args-2.6.0",
       "packageUri": "lib/",
-      "languageVersion": "3.0"
+      "languageVersion": "3.3"
     },
     {
       "name": "asn1lib",
@@ -200,6 +200,12 @@
       "languageVersion": "3.2"
     },
     {
+      "name": "font_awesome_flutter",
+      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/font_awesome_flutter-10.7.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
+    },
+    {
       "name": "form_validation",
       "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/form_validation-3.1.1+8",
       "packageUri": "lib/",
@@ -225,7 +231,7 @@
     },
     {
       "name": "image",
-      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/image-4.2.0",
+      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/image-4.3.0",
       "packageUri": "lib/",
       "languageVersion": "2.15"
     },
@@ -273,7 +279,7 @@
     },
     {
       "name": "json_dynamic_widget",
-      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/json_dynamic_widget-7.3.1+2",
+      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/json_dynamic_widget-7.3.1+3",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
@@ -291,7 +297,7 @@
     },
     {
       "name": "json_theme",
-      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/json_theme-6.5.3+2",
+      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/json_theme-6.5.3+3",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
@@ -453,7 +459,7 @@
     },
     {
       "name": "rxdart",
-      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/rxdart-0.27.7",
+      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/rxdart-0.28.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -573,7 +579,7 @@
     },
     {
       "name": "template_expressions",
-      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/template_expressions-3.3.0",
+      "rootUri": "file:///C:/Users/issei/AppData/Local/Pub/Cache/hosted/pub.dev/template_expressions-3.3.0+1",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
@@ -728,7 +734,7 @@
       "languageVersion": "3.4"
     }
   ],
-  "generated": "2024-10-11T07:34:06.349326Z",
+  "generated": "2024-10-16T06:11:20.969135Z",
   "generator": "pub",
   "generatorVersion": "3.5.3",
   "flutterRoot": "file:///D:/sdk/flutter",

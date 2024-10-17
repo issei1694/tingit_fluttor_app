@@ -7,6 +7,8 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:tinggit/screens/post_model.dart';
 
 class EventPage extends StatefulWidget {
+  const EventPage({super.key});
+
   @override
   _EventPageState createState() => _EventPageState();
 }
@@ -44,16 +46,16 @@ class _EventPageState extends State<EventPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Events'),
+        title: const Text('Events'),
       ),
       body: _isLoading
-          ? Center(child: CircularProgressIndicator())
+          ? const Center(child: CircularProgressIndicator())
           : ListView.builder(
         itemCount: _events.length,
         itemBuilder: (context, index) {
           final event = _events[index];
           return Card(
-            margin: EdgeInsets.all(10),
+            margin: const EdgeInsets.all(10),
             child: Padding(
               padding: const EdgeInsets.all(10.0),
               child: Column(
@@ -61,22 +63,22 @@ class _EventPageState extends State<EventPage> {
                 children: [
                   Text(
                     event.title,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 5),
+                  const SizedBox(height: 5),
                   Text(event.eventName),
-                  SizedBox(height: 5),
+                  const SizedBox(height: 5),
                   Text('Date: ${event.startDate} - ${event.endDate}'),
-                  SizedBox(height: 5),
+                  const SizedBox(height: 5),
                   Text('Time: ${event.startTime} - ${event.endTime}'),
-                  SizedBox(height: 5),
+                  const SizedBox(height: 5),
                   Html(data: event.description), // Display HTML description
                   if (event.eventImage != null)
                     Image.network(event.eventImage!),
-                  SizedBox(height: 5),
+                  const SizedBox(height: 5),
                 ],
               ),
             ),

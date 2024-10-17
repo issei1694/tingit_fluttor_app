@@ -1,14 +1,21 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:http/http.dart' as http; // Import the HTTP package
+import 'package:tinggit/screens/FindAssociates.dart';
 import 'package:tinggit/screens/Accolades.dart';
+import 'package:tinggit/screens/AssociateSpotlight.dart';
 import 'package:tinggit/screens/Awards.dart';
 import 'package:tinggit/screens/Important_Links.dart';
 
 import 'package:tinggit/screens/Internal_job_page.dart';
+import 'package:tinggit/screens/New_Joiners.dart';
 import 'package:tinggit/screens/Promotions.dart';
+import 'package:tinggit/screens/Stories.dart';
 import 'package:tinggit/screens/SupervisorCard.dart';
+import 'package:tinggit/screens/Wedding.dart';
+import 'package:tinggit/screens/Work%20Anniversary.dart';
 import 'package:tinggit/screens/WorkAnnouncement.dart';
 import 'package:tinggit/screens/birth_announcements.dart';
 import 'package:tinggit/screens/jobreffrals.dart';
@@ -50,6 +57,7 @@ class SamplePost extends StatelessWidget {
     'Birth Announcements',
     'Birthday',
     'Work Anniversary',
+    'Wedding',
   ];
 
   // Corresponding icons for the items
@@ -79,15 +87,17 @@ class SamplePost extends StatelessWidget {
     Icons.cake,
     Icons.card_giftcard,
     Icons.calendar_today,
+    Icons.family_restroom,
+
   ];
 
   SamplePost({
-    Key? key,
+    super.key,
     required this.profileImage,
     required this.username,
     required this.postImage,
     required this.caption,
-  }) : super(key: key);
+  });
 
   // Function to build a grid of items with icons
   Widget buildGrid(List<String> items, List<IconData> icons) {
@@ -131,7 +141,7 @@ class SamplePost extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) =>  JobPage(),
+                        builder: (context) =>  const JobPage(),
                       ),
                     );
                     break;
@@ -139,7 +149,7 @@ class SamplePost extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                          builder: (context) => SupervisorCardPage(),
+                          builder: (context) => const SupervisorCardPage(),
                       ),
                     );
                     break;
@@ -147,7 +157,7 @@ class SamplePost extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => ImportantLinksPage(),
+                        builder: (context) => const ImportantLinksPage(),
                       ),
                     );
                     break;
@@ -155,7 +165,7 @@ class SamplePost extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Awards(),
+                        builder: (context) => const Awards(),
                       ),
                     );
                     break;
@@ -163,7 +173,7 @@ class SamplePost extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Promotions(),
+                        builder: (context) => const Promotions(),
                       ),
                     );
                     break;
@@ -171,7 +181,7 @@ class SamplePost extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Accolades (),
+                        builder: (context) => const Accolades (),
                       ),
                     );
                     break;
@@ -179,7 +189,55 @@ class SamplePost extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => Workannouncement(),
+                        builder: (context) => const Workannouncement(),
+                      ),
+                    );
+                    break;
+                  case 'Wedding':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const Wedding(),
+                      ),
+                    );
+                    break;
+                   case 'Find Associates':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const FindAssociates(),
+                      ),
+                    );
+                    break;
+                  case 'Associate Spotlight':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const AssociateSpotlight(),
+                      ),
+                    );
+                    break;
+                  case 'Stories':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const Stories(),
+                      ),
+                    );
+                    break;
+                  case 'New Joiners':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const NewJoiners(),
+                      ),
+                    );
+                    break;
+                  case 'Work Anniversary':
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const WorkAnniversary(),
                       ),
                     );
                     break;
@@ -259,7 +317,7 @@ class SamplePost extends StatelessWidget {
 }
 
 class Morepage extends StatefulWidget {
-  const Morepage({Key? key}) : super(key: key);
+  const Morepage({super.key});
 
   @override
   State<Morepage> createState() => _MorepageState();

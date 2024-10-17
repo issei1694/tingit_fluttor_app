@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class SupervisorCardPage extends StatefulWidget {
-  const SupervisorCardPage({Key? key}) : super(key: key);
+  const SupervisorCardPage({super.key});
 
   @override
   _SupervisorCardPageState createState() => _SupervisorCardPageState();

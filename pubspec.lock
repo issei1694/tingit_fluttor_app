@@ -13,10 +13,10 @@ packages:
     dependency: transitive
     description:
       name: args
-      sha256: "7cf60b9f0cc88203c5a190b4cd62a99feea42759a7fa695010eb5de1c0b2252a"
+      sha256: bf9f5caeea8d8fe6721a9c358dd8a5c1947b27f1cfaa18b39c301273594919e6
       url: "https://pub.dev"
     source: hosted
-    version: "2.5.0"
+    version: "2.6.0"
   asn1lib:
     dependency: transitive
     description:
@@ -256,6 +256,14 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  font_awesome_flutter:
+    dependency: "direct main"
+    description:
+      name: font_awesome_flutter
+      sha256: "275ff26905134bcb59417cf60ad979136f1f8257f2f449914b2c3e05bbb4cd6f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "10.7.0"
   form_validation:
     dependency: transitive
     description:
@@ -292,10 +300,10 @@ packages:
     dependency: transitive
     description:
       name: image
-      sha256: "2237616a36c0d69aef7549ab439b833fb7f9fb9fc861af2cc9ac3eedddd69ca8"
+      sha256: f31d52537dc417fdcde36088fdf11d191026fd5e4fae742491ebd40e5a8bea7d
       url: "https://pub.dev"
     source: hosted
-    version: "4.2.0"
+    version: "4.3.0"
   interpolation:
     dependency: transitive
     description:
@@ -356,10 +364,10 @@ packages:
     dependency: "direct main"
     description:
       name: json_dynamic_widget
-      sha256: "39c7c9e2daadf2cebc17ebe5519da1793f4cf25edc29483e52f791fd7ce0989e"
+      sha256: "3ddd6de60a1704d4b97ccd608b4e499ff8839fd655d671506680b5b36aab1e8e"
       url: "https://pub.dev"
     source: hosted
-    version: "7.3.1+2"
+    version: "7.3.1+3"
   json_path:
     dependency: transitive
     description:
@@ -380,10 +388,10 @@ packages:
     dependency: transitive
     description:
       name: json_theme
-      sha256: f7eb07e248554df939a51ca8ee11c2230533835a5d458cf84d77a2d63f3a1d5f
+      sha256: "0389001d907d5f43b2fbe5d7debbc32839398f50a8b0d63d4d497481da689f42"
       url: "https://pub.dev"
     source: hosted
-    version: "6.5.3+2"
+    version: "6.5.3+3"
   json_theme_annotation:
     dependency: transitive
     description:
@@ -596,10 +604,10 @@ packages:
     dependency: transitive
     description:
       name: rxdart
-      sha256: "0c7c0cedd93788d996e33041ffecda924cc54389199cde4e6a34b440f50044cb"
+      sha256: "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962"
       url: "https://pub.dev"
     source: hosted
-    version: "0.27.7"
+    version: "0.28.0"
   shared_preferences:
     dependency: "direct main"
     description:
@@ -753,10 +761,10 @@ packages:
     dependency: transitive
     description:
       name: template_expressions
-      sha256: c6bd204c70fbb4d48a34e3a2dc1c1f6ead40b0df1a4d6dc79892a8df282dda51
+      sha256: "5ec47edb5a91c134eafcc7b2739a291a66f9badcbe27560201e5c53e7db93026"
       url: "https://pub.dev"
     source: hosted
-    version: "3.3.0"
+    version: "3.3.0+1"
   term_glyph:
     dependency: transitive
     description:

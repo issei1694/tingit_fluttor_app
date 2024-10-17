@@ -154,7 +154,7 @@ class ExpandableText extends StatefulWidget {
   final String text;
   final int maxLines;
 
-  const ExpandableText(this.text, {this.maxLines = 1});
+  const ExpandableText(this.text, {super.key, this.maxLines = 1});
 
   @override
   _ExpandableTextState createState() => _ExpandableTextState();
