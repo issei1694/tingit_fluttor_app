@@ -244,7 +244,7 @@ class _PostWidgetState extends State<PostWidget> {
                 ),
                 const SizedBox(width: 8.0),
                 Text(
-                  widget.post.userName,
+                  widget.post.userName  ,
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ],
